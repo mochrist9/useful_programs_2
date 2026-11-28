@@ -1,0 +1,166 @@
+\documentclass[10pt,a4paper]{article}
+
+% -------------------------------------------------
+% Pakiety i ustawienia
+% -------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=1.45cm]{geometry}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{xurl}
+\usepackage{ragged2e}
+\usepackage{parskip}
+\usepackage{titlesec}
+\usepackage{array}
+
+\definecolor{navy}{HTML}{18324B}
+\definecolor{teal}{HTML}{287C82}
+\definecolor{pale}{HTML}{EEF3F5}
+\definecolor{muted}{HTML}{52616B}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=teal,
+  linkcolor=navy
+}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{0pt}
+\setlist[itemize]{leftmargin=1.15em,topsep=2pt,itemsep=2pt,parsep=0pt}
+\titleformat{\section}{\large\bfseries\color{navy}}{}{0pt}{}[\vspace{-3pt}\color{teal}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+
+\newcommand{\cvsection}[1]{\section*{#1}}
+\newcommand{\role}[2]{\textbf{#1}\hfill{\small\color{muted}#2}\\[-1pt]}
+\newcommand{\smallmuted}[1]{{\small\color{muted}#1}}
+
+\begin{document}
+
+% -------------------------------------------------
+% Naglowek
+% -------------------------------------------------
+\colorbox{navy}{%
+  \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+    \vspace{7pt}
+    {\fontsize{25}{28}\selectfont\bfseries\color{white} HERMIONA GRANGER}\\[3pt]
+    {\large\color{white} Kandydatka: młodsza specjalistka ds. badań i dokumentacji artefaktów magicznych}\\[5pt]
+    {\small\color{white!85} Analityczne myślenie \textbullet\ dokumentacja badań \textbullet\ zaklęcia ochronne}
+    \vspace{7pt}
+  }%
+}
+
+\vspace{9pt}
+
+% -------------------------------------------------
+% Dwie kolumny
+% -------------------------------------------------
+\noindent
+\begin{minipage}[t]{0.295\textwidth}
+  \vspace{0pt}
+  \colorbox{pale}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{5pt}
+      \RaggedRight
+      \cvsection{KONTAKT}
+      \textbf{Lokalizacja}\\
+      Londyn, Wielka Brytania\\[5pt]
+      \textbf{Sowa pocztowa}\\
+      {\footnotesize\url{hermiona.granger@owlpost.example}}\\[3pt]
+      \smallmuted{Dane kontaktowe są fikcyjne.}
+
+      \cvsection{KOMPETENCJE}
+      \begin{itemize}
+        \item Wyszukiwanie i analiza informacji
+        \item Sporządzanie dokumentacji
+        \item Zaklęcia ochronne i użytkowe
+        \item Analiza tekstów i symboli
+        \item Rozwiązywanie złożonych problemów
+        \item Organizacja pracy zespołu
+      \end{itemize}
+
+      \cvsection{OBSZARY WIEDZY}
+      \begin{itemize}
+        \item Zaklęcia
+        \item Transmutacja
+        \item Eliksiry
+        \item Starożytne runy
+        \item Numerologia
+        \item Obrona przed czarną magią
+      \end{itemize}
+
+      \cvsection{CECHY}\
+      Dociekliwość\\
+      Skrupulatność\\
+      Odpowiedzialność\\
+      Samodzielność\\
+      Współpraca
+      \vspace{5pt}
+    }%
+  }
+\end{minipage}\hfill
+\begin{minipage}[t]{0.675\textwidth}
+  \vspace{0pt}
+  \RaggedRight
+
+  \cvsection{PROFIL ZAWODOWY}
+  Czarownica z wybitnymi zdolnościami analitycznymi i bogatym
+  przygotowaniem teoretycznym oraz praktycznym. Łączy dokładność
+  w pracy ze źródłami z umiejętnością rozwiązywania problemów
+  w wymagających warunkach. Szczególnie interesuje się badaniem
+  właściwości obiektów magicznych, zaklęciami ochronnymi
+  i rzetelnym dokumentowaniem wyników.
+
+  \cvsection{WYKSZTAŁCENIE}
+  \role{Szkoła Magii i Czarodziejstwa w Hogwarcie}{ukończone kształcenie magiczne}
+  Dom Gryffindor. Rozwinięta wiedza z zakresu zaklęć,
+  transmutacji, eliksirów, zielarstwa, numerologii,
+  starożytnych run oraz obrony przed czarną magią.
+
+  \cvsection{DOŚWIADCZENIE I PROJEKTY}
+  \role{Współorganizacja Gwardii Dumbledore'a}{działalność edukacyjna}
+  \begin{itemize}
+    \item Współtworzenie i organizacja spotkań poświęconych
+          praktycznemu poznawaniu zaklęć obronnych.
+    \item Przygotowywanie materiałów oraz wspieranie uczestników
+          w rozwijaniu umiejętności magicznych.
+    \item Planowanie pracy grupy i przekazywanie wiedzy w sposób
+          uporządkowany.
+  \end{itemize}
+
+  \role{Badania nad horkruksami}{projekt badawczo-analityczny}
+  \begin{itemize}
+    \item Wyszukiwanie, porządkowanie i analizowanie informacji
+          dotyczących obiektów magicznych.
+    \item Łączenie danych pochodzących z różnych źródeł
+          oraz formułowanie wniosków.
+    \item Wykorzystywanie wiedzy o zaklęciach i zabezpieczeniach
+          magicznych w pracy badawczej.
+  \end{itemize}
+
+  \role{Udział w działaniach obronnych w Hogwarcie}{praca zespołowa}
+  \begin{itemize}
+    \item Współpraca z innymi czarodziejami w sytuacjach
+          wymagających szybkiej oceny sytuacji.
+    \item Odpowiedzialne stosowanie wiedzy praktycznej
+          i zachowanie opanowania pod presją.
+  \end{itemize}
+
+  \cvsection{OSIĄGNIĘCIA}
+  \begin{itemize}
+    \item Wysokie wyniki w nauce i szeroka wiedza z wielu
+          dziedzin magii.
+    \item Umiejętność samodzielnego docierania do informacji
+          oraz krytycznej oceny źródeł.
+    \item Doświadczenie w przygotowywaniu i realizacji
+          zespołowych przedsięwzięć edukacyjnych.
+  \end{itemize}
+
+\end{minipage}
+
+\end{document}
