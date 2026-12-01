@@ -1,0 +1,296 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ------------------------------------------------
+% Pakiety i ustawienia
+% ------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+
+\usetheme{Madrid}
+\usecolortheme{dolphin}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{caption}[numbered]
+
+\title[Algorytm 2-SAT]{Algorytm 2-SAT}
+\subtitle{Rozwiązywanie formuł logicznych w postaci 2-CNF}
+\author{Imię i nazwisko}
+\institute{Prezentacja -- algorytmy i struktury danych}
+\date{\today}
+
+\begin{document}
+
+% =================================================
+% SLAJD 1 -- TYTUŁOWY
+% =================================================
+\begin{frame}
+    \titlepage
+\end{frame}
+
+% =================================================
+% SLAJD 2 -- SPIS TREŚCI
+% =================================================
+\begin{frame}
+    \frametitle{Spis treści}
+    \tableofcontents[hideallsubsections]
+\end{frame}
+
+\section{Wprowadzenie}
+
+% =================================================
+% SLAJD 3 -- DEFINICJA
+% =================================================
+\begin{frame}
+    \frametitle{Czym jest problem 2-SAT?}
+
+    \begin{block}{Definicja}
+        2-SAT (2-Satisfiability) to problem sprawdzenia,
+        czy istnieje takie wartościowanie zmiennych logicznych,
+        aby formuła w postaci 2-CNF była prawdziwa.
+    \end{block}
+
+    Formuła ma postać koniunkcji klauzul:
+    \[
+        F = C_1 \land C_2 \land \cdots \land C_m,
+        \qquad C_i = (a_i \lor b_i),
+    \]
+    gdzie $a_i$ i $b_i$ są literałami, czyli zmiennymi
+    lub ich negacjami.
+
+    \begin{itemize}
+        \item Każda klauzula zawiera co najwyżej dwa literały.
+        \item Zmienne przyjmują wartości \textbf{PRAWDA} lub \textbf{FAŁSZ}.
+        \item Celem jest znaleźć wartościowanie spełniające wszystkie klauzule
+              albo stwierdzić, że ono nie istnieje.
+    \end{itemize}
+\end{frame}
+
+\section{Graf implikacji}
+
+% =================================================
+% SLAJD 4 -- IMPLIKACJE
+% =================================================
+\begin{frame}
+    \frametitle{Od klauzuli do implikacji}
+
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.49\textwidth}
+            \begin{block}{Kluczowa równoważność}
+                Klauzulę $(a \lor b)$ można zapisać jako dwie implikacje:
+                \[
+                    (a \lor b)
+                    \equiv
+                    (\neg a \Rightarrow b)
+                    \land
+                    (\neg b \Rightarrow a).
+                \]
+            \end{block}
+            Oznacza to, że jeżeli $a$ jest fałszywe,
+            to $b$ musi być prawdziwe. Analogicznie
+            dla drugiego literału.
+        \end{column}
+
+        \begin{column}{0.49\textwidth}
+            \begin{exampleblock}{Przykład}
+                Dla klauzuli
+                \[
+                    (\neg x_1 \lor x_2)
+                \]
+                otrzymujemy:
+                \[
+                    x_1 \Rightarrow x_2,
+                    \qquad
+                    \neg x_2 \Rightarrow \neg x_1.
+                \]
+            \end{exampleblock}
+            Każda klauzula dostarcza dwie krawędzie
+            skierowane w grafie implikacji.
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% =================================================
+% SLAJD 5 -- GRAF
+% =================================================
+\begin{frame}
+    \frametitle{Graf implikacji}
+
+    Dla formuły z $n$ zmiennymi budujemy skierowany graf:
+    \begin{itemize}
+        \item każdy wierzchołek reprezentuje jeden literał:
+              $x_i$ albo $\neg x_i$;
+        \item dla każdej klauzuli $(a \lor b)$ dodajemy krawędzie
+              $\neg a \to b$ oraz $\neg b \to a$;
+        \item graf ma $2n$ wierzchołków i co najwyżej $2m$ krawędzi.
+    \end{itemize}
+
+    \begin{block}{Interpretacja krawędzi}
+        Krawędź $u \to v$ oznacza: jeżeli literał $u$ jest prawdziwy,
+        to literał $v$ również musi być prawdziwy.
+    \end{block}
+
+    \[
+        (a \lor b)
+        \quad\Longrightarrow\quad
+        (\neg a \to b),\ (\neg b \to a)
+    \]
+\end{frame}
+
+% =================================================
+% SLAJD 6 -- SCC I KOSARAJU
+% =================================================
+\begin{frame}
+    \frametitle{Składowe silnie spójne -- SCC}
+
+    \textbf{Składowa silnie spójna (SCC)} to maksymalny zbiór
+    wierzchołków, w którym z każdego wierzchołka można dojść
+    do każdego innego, podążając zgodnie z kierunkiem krawędzi.
+
+    Do wyznaczania SCC można użyć algorytmu Kosaraju:
+    \begin{enumerate}
+        \item Wykonaj DFS w grafie $G$ i zapamiętaj kolejność
+              kończenia przeszukiwania wierzchołków.
+        \item Odwróć kierunki wszystkich krawędzi, tworząc graf $G^T$.
+        \item Wykonaj DFS w $G^T$ w odwrotnej kolejności
+              zakończenia z pierwszego kroku.
+        \item Każde drzewo DFS z drugiego przebiegu wyznacza jedną SCC.
+    \end{enumerate}
+
+    \begin{block}{Dlaczego SCC są ważne?}
+        Pozwalają wykryć, czy literał i jego negacja wzajemnie
+        implikują swoją prawdziwość.
+    \end{block}
+\end{frame}
+
+\section{Algorytm i przykład}
+
+% =================================================
+% SLAJD 7 -- KRYTERIUM
+% =================================================
+\begin{frame}
+    \frametitle{Kiedy formuła 2-SAT jest spełnialna?}
+
+    \begin{alertblock}{Warunek rozstrzygający}
+        Formuła 2-CNF jest spełnialna wtedy i tylko wtedy,
+        gdy dla każdej zmiennej $x_i$ wierzchołki $x_i$
+        oraz $\neg x_i$ należą do różnych składowych silnie spójnych.
+    \end{alertblock}
+
+    \begin{itemize}
+        \item Jeżeli dla pewnego $i$ zachodzi
+              $\operatorname{SCC}(x_i)=\operatorname{SCC}(\neg x_i)$,
+              formuła jest \textbf{niespełnialna}.
+        \item W jednej SCC istnieje wtedy droga z $x_i$ do $\neg x_i$
+              i droga powrotna.
+        \item Wartość któregokolwiek z tych literałów wymusza
+              wartość jego negacji, co prowadzi do sprzeczności.
+    \end{itemize}
+\end{frame}
+
+% =================================================
+% SLAJD 8 -- PRZYKŁAD Z GRAFIKĄ
+% =================================================
+\begin{frame}
+    \frametitle{Przykład działania algorytmu 2-SAT}
+
+    Rozważmy formułę:
+    \[
+        F=(x_1\lor x_2)\land(\neg x_1\lor x_2)
+          \land(\neg x_2\lor x_3).
+    \]
+
+    \begin{columns}[T,onlytextwidth]
+        \begin{column}{0.43\textwidth}
+            Z klauzul otrzymujemy implikacje:
+            \begin{itemize}
+                \item $\neg x_1\to x_2$,
+                \item $\neg x_2\to x_1$,
+                \item $x_1\to x_2$,
+                \item $\neg x_2\to\neg x_1$,
+                \item $x_2\to x_3$,
+                \item $\neg x_3\to\neg x_2$.
+            \end{itemize}
+        \end{column}
+
+        \begin{column}{0.57\textwidth}
+            \centering
+            \includegraphics[width=\linewidth,height=0.49\textheight,keepaspectratio]{graf_2sat.png}
+            \vspace{1mm}
+            {\tiny Graf implikacji dla przykładowej formuły.}
+        \end{column}
+    \end{columns}
+
+    \begin{exampleblock}{Przykładowe spełniające wartościowanie}
+        $x_1=\text{FAŁSZ}$, $x_2=\text{PRAWDA}$,
+        $x_3=\text{PRAWDA}$. Wszystkie trzy klauzule są wtedy prawdziwe.
+    \end{exampleblock}
+\end{frame}
+
+% =================================================
+% SLAJD 9 -- PRZYPISANIE I ZŁOŻONOŚĆ
+% =================================================
+\begin{frame}
+    \frametitle{Wyznaczanie rozwiązania i złożoność}
+
+    Po obliczeniu SCC można nie tylko sprawdzić spełnialność,
+    ale również wyznaczyć wartości zmiennych.
+
+    \begin{enumerate}
+        \item Oblicz składowe silnie spójne grafu implikacji.
+        \item Sprawdź, czy $x_i$ i $\neg x_i$ są w różnych SCC.
+        \item Uporządkuj składowe zgodnie z porządkiem topologicznym
+              grafu kondensacji.
+        \item Na podstawie tego porządku przypisz wartości literałom,
+              tak aby spełnić wszystkie implikacje.
+    \end{enumerate}
+
+    \begin{block}{Przykładowa konwencja numerowania}
+        W implementacji Kosaraju, w której numery SCC rosną
+        wzdłuż krawędzi grafu $G$, można przyjąć:
+        \[
+            x_i=\text{PRAWDA}
+            \quad\Longleftrightarrow\quad
+            \operatorname{comp}(x_i)>
+            \operatorname{comp}(\neg x_i).
+        \]
+    \end{block}
+
+    \[
+        T(n,m)=O(n+m),
+        \qquad
+        S(n,m)=O(n+m),
+    \]
+    gdzie $n$ to liczba zmiennych, a $m$ -- liczba klauzul.
+\end{frame}
+
+% =================================================
+% SLAJD 10 -- PODSUMOWANIE
+% =================================================
+\begin{frame}
+    \frametitle{Podsumowanie}
+
+    \begin{itemize}
+        \item 2-SAT rozstrzyga, czy formuła złożona z klauzul
+              dwuargumentowych ma spełniające wartościowanie.
+        \item Każdą klauzulę $(a\lor b)$ zamieniamy na dwie implikacje.
+        \item Otrzymany graf analizujemy za pomocą składowych
+              silnie spójnych.
+        \item Sprzeczność występuje, gdy $x_i$ i $\neg x_i$
+              należą do tej samej SCC.
+    \end{itemize}
+
+    \begin{block}{Najważniejszy wniosek}
+        Dzięki reprezentacji grafowej problem 2-SAT można rozwiązać
+        w czasie liniowym względem rozmiaru wejścia:
+        $O(n+m)$.
+    \end{block}
+
+    \centering
+    \vfill
+    \textbf{Dziękuję za uwagę!}
+\end{frame}
+
+\end{document}
