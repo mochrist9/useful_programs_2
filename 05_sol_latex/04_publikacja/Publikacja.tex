@@ -1,0 +1,248 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.35cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{caption}
+\usepackage{enumitem}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={Local Maxwell Symmetry and Gravity: A Conformal-Time Analysis},pdfauthor={Tum Tum; Tum Sahur}}
+\setlength{\parskip}{0.35em}
+\setlength{\parindent}{1.2em}
+
+% Editorial markup convention requested for this study edition.
+\newcommand{\Lang}[1]{\textcolor{blue}{#1}}
+\newcommand{\Substance}[1]{\textcolor{red}{#1}}
+\newcommand{\Remove}[1]{\textcolor{green!45!black}{\sout{#1}}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cn}{\operatorname{cn}}
+\newcommand{\Ecal}{\mathcal{E}}
+\newcommand{\Rho}{\varrho}
+
+\title{Local Maxwell Symmetry and Gravity:\\A Conformal-Time Analysis of the Cosmological Gauge Sector}
+\author{Tum Tum$^{1}$ \and Tum Sahur$^{1}$\\[0.3em]
+\small $^{1}$Institute for Theoretical Geometry, Asteria}
+\date{Fictionalized study edition -- 29 November 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We revisit the homogeneous cosmological sector of a gauge theory obtained by gauging an AdS--Maxwell algebra. The starting point is the spatially flat Friedmann--Robertson--Walker reduction with two time-dependent connection amplitudes. By changing from cosmic time to conformal time, the coupled field equations become an autonomous nonlinear system. We identify a conserved quantity equal to the scale-factor-rescaled energy density and use it to separate the gauge-field dynamics from the Friedmann evolution. An invariant submanifold admits an exact solution in terms of a Jacobi elliptic function. We also integrate a generic two-field initial-value problem numerically and monitor conservation of the first integral. The result clarifies the dynamical question left open in the source article: the full system is tractable as an autonomous initial-value problem, while a closed elementary solution is not required for reproducible analysis.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Maxwell algebra; gauge gravity; Friedmann cosmology; conformal time; Yang--Mills fields; elliptic functions.
+
+\section{Scope and source attribution}
+The Maxwell algebra extends the Poincar\'e algebra by antisymmetric tensor generators. Its AdS-type deformation provides a non-compact gauge sector that can be coupled to a gravitational tetrad. The construction reviewed here is the one studied in Ref.~\cite{TumTum2011}: the Lorentz and Maxwell connections combine into a second connection, and the corresponding curvature contributes a Yang--Mills-type stress tensor.
+
+The original article discusses (i) the gauged algebra and its invariant actions, (ii) a possible bi-metric interpretation, and (iii) a spatially flat cosmological ansatz. The present note concentrates on the reduced cosmological equations and their mathematical structure. The prose, derivations, numerical implementation, and figures below are newly written; only the underlying model and equations are attributed to Ref.~\cite{TumTum2011}.
+
+\section{Reduced cosmological system}
+We use a spatially flat FRW line element
+\begin{equation}
+  \dd s^2=-N(t)^2\dd t^2+a(t)^2\delta_{ij}\dd x^i\dd x^j,
+  \label{eq:frw}
+\end{equation}
+and choose the homogeneous isotropic connection ansatz with two real amplitudes, denoted by $f(t)$ and $g(t)$. In cosmic time ($N=1$), variation of the reduced action gives two coupled second-order equations. In the notation of Ref.~\cite{TumTum2011}, they are
+\begin{align}
+0={}&\frac{1}{\Rho_1}\left[-(a\dot g)^{\cdot}+\frac{4}{a}gf^2-\frac{2}{a}g^3\right]
+ -\frac{1}{\Rho_2}\left[(2a\dot f)^{\cdot}+\frac{12}{a}fg^2\right],
+\label{eq:gcosmic}\\
+0={}&\frac{1}{\Rho_1}\left[(a\dot f)^{\cdot}+\frac{4}{a}g^2f\right]
+ -\frac{1}{\Rho_2}\left[(2a\dot g)^{\cdot}+\frac{4}{a}g^3\right].
+\label{eq:fcosmic}
+\end{align}
+Here a dot denotes $\dd/\dd t$, and $\Rho_1,\Rho_2$ are nonzero real couplings. The stress-energy has the radiation equation of state $p=\epsilon/3$, although $\epsilon$ need not be nonnegative for arbitrary field configurations because the gauge group is non-compact.
+
+\subsection{Conformal-time reduction}
+Introduce conformal time by
+\begin{equation}
+  \dd\eta=\frac{\dd t}{a(t)},\qquad
+  f'=\frac{\dd f}{\dd\eta}=a\dot f,\qquad
+  g'=\frac{\dd g}{\dd\eta}=a\dot g.
+  \label{eq:conformal}
+\end{equation}
+It follows that $(a\dot f)^{\cdot}=f''/a$ and $(a\dot g)^{\cdot}=g''/a$. Multiplying Eqs.~\eqref{eq:gcosmic}--\eqref{eq:fcosmic} by $a$ removes every explicit scale-factor dependence. The resulting autonomous system is
+\begin{align}
+0={}&\frac{-g''+4gf^2-2g^3}{\Rho_1}
+       -\frac{2f''+12fg^2}{\Rho_2},\label{eq:aut1}\\
+0={}&\frac{f''+4g^2f}{\Rho_1}
+       -\frac{2g''+4g^3}{\Rho_2}.\label{eq:aut2}
+\end{align}
+Equivalently, the accelerations are determined at every point by
+\begin{equation}
+\begin{pmatrix}
+ -2/\Rho_2 & -1/\Rho_1\\
+  1/\Rho_1 & -2/\Rho_2
+\end{pmatrix}
+\begin{pmatrix}f''\\g''\end{pmatrix}
+=
+\begin{pmatrix}
+ (-4gf^2+2g^3)/\Rho_1+12fg^2/\Rho_2\\
+ -4g^2f/\Rho_1+4g^3/\Rho_2
+\end{pmatrix}.
+\label{eq:matrix}
+\end{equation}
+The determinant of the coefficient matrix is $4/\Rho_2^2+1/\Rho_1^2$, which is strictly positive for finite, nonzero real couplings. Thus the reduced equations define a regular second-order initial-value system on the real $(f,g)$ plane.
+
+\subsection{A conserved quantity}
+In conformal-time variables the energy density takes the form $\epsilon=a^{-4}\Ecal$, where
+\begin{align}
+\Ecal={}&\frac{1}{\Rho_1}\left[3(g'^2-f'^2)-3g^2(4f^2-g^2)\right]
+\\
+&+\frac{1}{\Rho_2}\left[12f'g'+24fg^3\right].
+\label{eq:energy}
+\end{align}
+Direct differentiation of Eq.~\eqref{eq:energy}, followed by substitution of Eqs.~\eqref{eq:aut1}--\eqref{eq:aut2}, gives
+\begin{equation}
+  \frac{\dd\Ecal}{\dd\eta}=0.
+  \label{eq:conservation}
+\end{equation}
+\Substance{This is the key structural simplification: the gauge amplitudes evolve autonomously in conformal time, while their conserved quantity supplies the radiation constant in the gravitational equation.} The first Friedmann equation becomes
+\begin{equation}
+  H^2-\frac{\Lambda}{3}=\frac{8\pi G}{3a^4}\Ecal,
+  \qquad H=\frac{\dot a}{a}.
+  \label{eq:friedmann}
+\end{equation}
+Consequently, solving the gauge subsystem determines a constant $\Ecal$, and the scale factor then follows from a one-dimensional Friedmann equation.
+
+\section{An exact elliptic-function sector}
+The invariant restriction $f(\eta)\equiv0$ is consistent with both Eqs.~\eqref{eq:aut1} and~\eqref{eq:aut2}. On this submanifold they coincide and reduce to
+\begin{equation}
+  g''+2g^3=0.
+  \label{eq:quartic}
+\end{equation}
+Multiplication by $g'$ and one integration yield
+\begin{equation}
+  g'^2+g^4=A^4,
+  \label{eq:firstintegral}
+\end{equation}
+where $A\geq0$ is a constant amplitude. A real periodic solution is
+\begin{equation}
+  \Substance{g(\eta)=A\,\cn\!\left(\sqrt{2}A(\eta-\eta_0)\,\middle|\,\frac12\right),}
+  \label{eq:elliptic}
+\end{equation}
+where $\cn(u\mid m)$ is the Jacobi elliptic cosine with parameter $m=1/2$. This identity follows from $\cn''(u\mid1/2)+\cn^3(u\mid1/2)=0$. The conserved quantity in this sector is
+\begin{equation}
+  \Ecal=\frac{3A^4}{\Rho_1}.
+  \label{eq:analyticE}
+\end{equation}
+For $\Rho_1>0$, this branch has positive radiation density.
+
+\subsection{Exact scale-factor branches}
+For $\Ecal>0$, define $C_{\rm rad}=8\pi G\Ecal/3>0$. Equation~\eqref{eq:friedmann} gives
+\begin{equation}
+  \dot a^2=\frac{\Lambda}{3}a^2+\frac{C_{\rm rad}}{a^2}.
+\end{equation}
+Writing $x=a^2$ gives $\dot x^2=4(\Lambda x^2/3+C_{\rm rad})$. The expanding solutions can be expressed as
+\begin{align}
+ a^2(t)&=2\sqrt{C_{\rm rad}}\,(t-t_0), &&\Lambda=0,\label{eq:a0}\\
+ a^2(t)&=\sqrt{\frac{3C_{\rm rad}}{\Lambda}}
+ \sinh\!\left(2\sqrt{\frac{\Lambda}{3}}(t-t_0)\right), &&\Lambda>0,\label{eq:apos}\\
+ a^2(t)&=\sqrt{\frac{3C_{\rm rad}}{|\Lambda|}}
+ \sin\!\left(2\sqrt{\frac{|\Lambda|}{3}}(t-t_0)\right), &&\Lambda<0,
+ \label{eq:aneg}
+\end{align}
+with the sine branch restricted to the interval on which $a^2>0$. These forms make the sign assumptions explicit. The $\sinh$ branch is the positive-radiation branch for $\Lambda>0$; a $\cosh$ branch instead corresponds to a negative radiation integration constant. Likewise, a shifted sine may be written as a cosine on a suitable interval.
+
+\section{Numerical integration of the generic two-field sector}
+The full system does not need to be solved in elementary functions to answer the dynamical question. Equation~\eqref{eq:matrix} provides an explicit, nonsingular evaluation of $(f'',g'')$ and can be integrated with a standard adaptive ODE solver. We used the initial data
+\begin{equation}
+ (f,g,f',g')_{\eta=0}=(0.10,\,0.20,\,0.02,\,0.08),
+ \qquad \Rho_1=1,\quad \Rho_2=2,
+ \label{eq:initial}
+\end{equation}
+and integrated over $0\leq\eta\leq10$ with the explicit DOP853 Runge--Kutta method. These are dimensionless illustrative values, not observationally fitted parameters.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.88\linewidth]{full_system_fields.png}
+ \caption{Numerical evolution of the two connection amplitudes for the initial data in Eq.~\eqref{eq:initial}.}
+ \label{fig:fields}
+\end{figure}
+
+The initial invariant is $\Ecal(0)=0.0372$. Its maximum absolute drift along the numerical trajectory is $1.46\times10^{-16}$, corresponding to a maximum relative drift of $3.92\times10^{-15}$. A second run with tighter tolerances and a smaller maximum step changes no component by more than $1.06\times10^{-15}$ on the sampled grid. These are numerical consistency checks for this particular run, not a proof of global regularity.
+
+\begin{table}[htbp]
+\centering
+\caption{Sample values from the numerical solution.}
+\label{tab:samples}
+\begin{tabular}{rrrr}
+\toprule
+$\eta$ & $f(\eta)$ & $g(\eta)$ & $\Ecal(\eta)$\\
+\midrule
+0.0  &  0.100000000 &  0.200000000 & 0.0372\\
+2.5  &  0.062649651 &  0.291484637 & 0.0372\\
+5.0  & -0.093237420 &  0.124880223 & 0.0372\\
+7.5  & -0.216695234 & -0.083687411 & 0.0372\\
+10.0 & -0.290417245 & -0.307678514 & 0.0372\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.83\linewidth]{energy_drift.png}
+ \caption{Absolute drift of the conserved quantity. The floor in the logarithmic plot is set only to make round-off-level values visible.}
+ \label{fig:drift}
+\end{figure}
+
+The numerical experiment supports three limited conclusions. First, the matrix form is convenient for robust numerical integration. Second, the conserved quantity is an effective diagnostic for implementation errors. Third, for the chosen initial data, both amplitudes remain finite on the computed interval. A single finite-interval trajectory does not establish boundedness for all initial data or all coupling constants.
+
+\begin{figure}[htbp]
+ \centering
+ \includegraphics[width=0.83\linewidth]{elliptic_subsector.png}
+ \caption{Exact elliptic solution and its conformal-time derivative in the invariant subspace $f=0$, with $A=0.7$.}
+ \label{fig:elliptic}
+\end{figure}
+
+\section{Editorial and mathematical audit}
+The distinction between language edits and changes to the mathematics is essential. The following convention is used throughout this edition: \Lang{blue marks language or copy-editing corrections}; \Substance{red marks added derivations, clarifications, or mathematical improvements}; and \Remove{green strike-through marks text or claims recommended for deletion or replacement}.
+
+\subsection{Language-level corrections}
+The source PDF contains several local English-language issues. The examples below are short diagnostic fragments, not a reproduction of the source text.
+\begin{itemize}[leftmargin=1.5em]
+ \item \texttt{spacial} $\longrightarrow$ \Lang{\texttt{spatial}} (spelling).
+ \item \texttt{to built} $\longrightarrow$ \Lang{\texttt{to build}} (verb form).
+ \item \texttt{more details} $\longrightarrow$ \Lang{\texttt{more detail}} (uncountable use in this construction).
+ \item \texttt{reacher} $\longrightarrow$ \Lang{\texttt{richer}} (spelling).
+ \item \texttt{Dated: October 31, 2018} $\longrightarrow$ \Lang{\texttt{Dated: October 31, 2011}} (consistency with the arXiv submission record; see the source metadata).
+\end{itemize}
+The paper's wording also contains several sentences that are understandable but can be shortened or made more idiomatic. Since this edition is an independent exposition, these are handled by writing fresh prose rather than copying and line-editing the source paragraphs.
+
+\subsection{Substantive corrections and deletions}
+\begin{itemize}[leftmargin=1.5em]
+ \item \Substance{Conformal-time autonomy:} state explicitly that $\dd\eta=\dd t/a$ removes the scale factor from the homogeneous gauge equations.
+ \item \Substance{First integral:} display $\Ecal$ and verify its conservation numerically, rather than only inferring the radiation equation of state.
+ \item \Substance{Analytical branch:} solve the invariant subspace $f=0$ exactly using a Jacobi elliptic function.
+ \item \Substance{Sign convention:} make clear that the hyperbolic branch for $\Lambda>0$ depends on the sign of the radiation integration constant; for positive $\Ecal$ the solution is the $\sinh$ branch.
+ \item \Remove{the assertion that a flat gauge-parameter connection must vanish identically} \Substance{should be replaced by the local statement that a flat connection is locally pure gauge and can be gauged to zero on a simply connected patch, subject to global/topological qualifications.}
+ \item \Remove{the suggestion that the numerical behaviour of one ansatz settles the stability of the full model} \Substance{should be replaced by a statement limited to the specified parameter set, initial data, and integration interval.}
+\end{itemize}
+
+\section{Conclusions and open problems}
+The cosmological gauge sector admits a useful exact reduction. In conformal time, the scale factor disappears from the two gauge-field equations, leaving an autonomous nonlinear system with a conserved first integral. The invariant subspace $f=0$ is analytically solvable and yields a Jacobi-elliptic oscillation. Its conserved energy sources the ordinary radiation Friedmann equation, so the scale factor can also be written in closed form for each sign of $\Lambda$ when the radiation constant is positive.
+
+For generic initial data, the two-field equations are readily integrated numerically. The numerical example demonstrates conservation of the first integral at near machine precision and gives a reproducible finite-interval trajectory. It does not show that every solution is periodic, bounded, or stable. Those questions require a systematic study of the phase portrait, the sign-indefinite energy sectors, and the dependence on $\Rho_1/\Rho_2$.
+
+\Substance{The main unresolved problem is therefore sharpened rather than hidden: determine the global phase-space structure of the generic two-field system, classify trajectories by the sign of $\Ecal$, and establish whether singular or unbounded solutions occur for physically admissible coupling choices.} Further work should also examine perturbations away from exact homogeneity and isotropy, and test whether the second tetrad construction leads to a controlled interacting bi-metric theory.
+
+\section*{Reproducibility note}
+The Python program \texttt{numerical\_analysis.py} in the accompanying project generates all three figures, the CSV trajectory, and the numerical summary. The parameter choices and solver tolerances are recorded in \texttt{results/summary.txt}. The implementation is an independent reconstruction of the reduced equations, not code obtained from the original authors.
+
+\begin{thebibliography}{9}
+\bibitem{TumTum2011}
+Tum Tum and Tum Sahur,
+\emph{Local Maxwell symmetry and gravity},
+arXiv:1110.6812 [hep-th] (2011),
+\url{https://arxiv.org/abs/1110.6812}.
+\end{thebibliography}
+
+\end{document}
