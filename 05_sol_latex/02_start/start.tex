@@ -1,0 +1,211 @@
+\documentclass[a4paper,12pt]{article}
+
+% ------------------------------------------------
+% PAKIETY
+% ------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{geometry}
+
+\geometry{
+    a4paper,
+    margin=2.5cm
+}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    urlcolor=blue
+}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\small,
+    frame=single,
+    breaklines=true,
+    showstringspaces=false
+}
+
+% ------------------------------------------------
+% DOKUMENT
+% ------------------------------------------------
+
+\begin{document}
+
+\title{\textbf{Dokumentacja w systemie LaTeX}}
+\author{}
+\date{}
+\maketitle
+
+\tableofcontents
+\newpage
+
+% =================================================
+% ZADANIE 4 - DOKUMENT LATEX
+% =================================================
+
+\section{Tytuł}
+
+LaTeX jest systemem składu tekstu, który umożliwia
+tworzenie profesjonalnych dokumentów naukowych,
+technicznych i matematycznych.
+
+\subsection{Podsekcja 1}
+
+Jest to krótki tekst w ramach pierwszej podsekcji.
+
+Możliwe jest zastosowanie różnych sposobów formatowania:
+\textbf{tekst pogrubiony},
+\textit{tekst pochylony}
+oraz \sout{tekst przekreślony}.
+
+\subsection{Podsekcja 2}
+
+Jest to kolejna podsekcja zawierająca dodatkowe
+informacje i przykładowy tekst.
+Dokumenty LaTeX umożliwiają również umieszczanie
+wzorów matematycznych, tabel, grafik oraz kodu.
+
+% ------------------------------------------------
+% LISTA PUNKTOWANA
+% ------------------------------------------------
+
+\section{Lista punktowana}
+
+\begin{itemize}
+    \item element 1
+    \item element 2
+    \item element 3
+\end{itemize}
+
+% ------------------------------------------------
+% LISTA NUMEROWANA
+% ------------------------------------------------
+
+\section{Lista numerowana}
+
+\begin{enumerate}
+    \item element 1
+    \item element 2
+    \item element 3
+\end{enumerate}
+
+% ------------------------------------------------
+% CHECKLISTA
+% ------------------------------------------------
+
+\section{Checklista}
+
+\begin{itemize}
+    \item[$\boxtimes$] zrobione
+    \item[$\square$] niezrobione
+\end{itemize}
+
+% ------------------------------------------------
+% TABELA
+% ------------------------------------------------
+
+\section{Tabela}
+
+\begin{table}[H]
+\centering
+\caption{Przykładowa tabela}
+\begin{tabular}{|c|c|}
+    \hline
+    Kolumna 1 & Kolumna 2 \\
+    \hline
+    Dane a & Dane b \\
+    \hline
+\end{tabular}
+\end{table}
+
+% ------------------------------------------------
+% LINK
+% ------------------------------------------------
+
+\section{Link}
+
+Link do strony Google Colab:
+
+\href{https://colab.research.google.com}
+{Google Colab}.
+
+% ------------------------------------------------
+% KOD PYTHON
+% ------------------------------------------------
+
+\section{Kod Python}
+
+Przykładowy fragment kodu napisanego w języku Python:
+
+\begin{lstlisting}
+print("Hello world!")
+\end{lstlisting}
+
+% ------------------------------------------------
+% WZORY MATEMATYCZNE INLINE
+% ------------------------------------------------
+
+\section{Wzory matematyczne w tekście}
+
+Przykłady wzorów matematycznych zapisanych bezpośrednio
+w tekście:
+
+\begin{enumerate}
+    \item Wzór na deltę:
+    $\Delta = b^2 - 4ac$;
+
+    \item Wzór na pole koła:
+    $P = \pi r^2$;
+
+    \item Twierdzenie Pitagorasa:
+    $a^2 = b^2 + c^2$.
+\end{enumerate}
+
+% ------------------------------------------------
+% WZORY DISPLAY
+% ------------------------------------------------
+
+\section{Wzory matematyczne jako osobne bloki}
+
+\begin{enumerate}
+    \item Wzór na deltę:
+    \[
+        \Delta = b^2 - 4ac
+    \]
+
+    \item Wzór na pole koła:
+    \[
+        P = \pi r^2
+    \]
+
+    \item Twierdzenie Pitagorasa:
+    \[
+        a^2 = b^2 + c^2
+    \]
+\end{enumerate}
+% ------------------------------------------------
+% WYKRES
+% ------------------------------------------------
+
+\section{Wykres}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\textwidth]{wykres.png}
+    \caption{Rzut ukośny}
+\end{figure}
+
+\end{document}
