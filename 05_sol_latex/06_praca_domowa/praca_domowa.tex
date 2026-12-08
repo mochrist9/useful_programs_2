@@ -1,0 +1,250 @@
+\documentclass[12pt,a4paper]{article}
+
+% Pakiety językowe i kodowanie
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[polish]{babel}
+
+% Pakiety matematyczne
+\usepackage{amsmath, amssymb, amsthm}
+
+% Marginesy i układ strony
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{parskip}
+
+% Estetyczne ramki dla treści zadań i teorii
+\usepackage[most]{tcolorbox}
+
+% Konfiguracja środowisk
+\newtcolorbox{tresc}[1]{
+  colback=gray!5,
+  colframe=gray!60,
+  fonttitle=\bfseries,
+  title={#1},
+  sharp corners,
+  boxrule=0.8pt
+}
+
+\newtcolorbox{teoria}{
+  colback=blue!4,
+  colframe=blue!45!black,
+  fonttitle=\bfseries,
+  title={Najważniejsze wzory i teoria},
+  sharp corners,
+  boxrule=0.8pt
+}
+
+% Skróty na zbiory liczbowe
+\newcommand{\R}{\mathbb{R}}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{ALGEBRA -- Praca domowa}} \\[0.2cm]
+    {\large I rok Fizyki (tok A) -- Lista 7 (homomorfizmy)} \\[0.1cm]
+    {\small \textit{Opracowanie na podstawie listy zadań dr. hab. Dariusza Grecha}}
+\end{center}
+
+\vspace{0.5cm}
+
+% =========================================================================
+% ZADANIE 1
+% =========================================================================
+\begin{tresc}{Zadanie 1}
+Udowodnij, że homomorfizm zachowuje przemienność i łączność działania w grupoidzie.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Grupoid} $(X, *)$ to niepusty zbiór $X$ wyposażony w działanie wewnętrzne $*: X \times X \to X$.
+    \item \textbf{Homomorfizm grupoidów} $(X, *)$ i $(Y, \odot)$ to odwzorowanie $h: X \to Y$ spełniające dla wszystkich $a, b \in X$ warunek:
+    $$h(a * b) = h(a) \odot h(b)$$
+    \item \textbf{Przemienność działania} $*$ w $X$: $\forall a, b \in X \quad a * b = b * a$.
+    \item \textbf{Łączność działania} $*$ w $X$: $\forall a, b, c \in X \quad (a * b) * c = a * (b * c)$.
+\end{itemize}
+\textit{Uwaga:} Własności te przenoszą się na \textbf{obraz homomorficzny} $h(X) \subseteq Y$ (czyli na cały zbiór $Y$, gdy $h$ jest surjekcją, tzn. $Y = h(X)$).
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+
+Niech $h: (X, *) \to (Y, \odot)$ będzie homomorfizmem grupoidów oraz niech $y_1, y_2, y_3 \in h(X)$ będą dowolnymi elementami obrazu homomorficznego. Z definicji obrazu zbioru istnieją takie elementy $x_1, x_2, x_3 \in X$, że:
+$$y_1 = h(x_1), \quad y_2 = h(x_2), \quad y_3 = h(x_3).$$
+
+\textbf{Krok 1: Dowód zachowania przemienności.} \\
+Zakładamy, że działanie $*$ w $X$ jest przemienne. Korzystając kolejno z definicji obrazu, definicji homomorfizmu oraz przemienności w $X$, otrzymujemy:
+\begin{align*}
+y_1 \odot y_2 &= h(x_1) \odot h(x_2) \\
+              &= h(x_1 * x_2) && \text{(z definicji homomorfizmu)} \\
+              &= h(x_2 * x_1) && \text{(z przemienności działania $*$ w $X$)} \\
+              &= h(x_2) \odot h(x_1) && \text{(z definicji homomorfizmu)} \\
+              &= y_2 \odot y_1.
+\end{align*}
+Zatem działanie $\odot$ jest przemienne w $h(X)$.
+
+\textbf{Krok 2: Dowód zachowania łączności.} \\
+Zakładamy, że działanie $*$ w $X$ jest łączne. Przekształcamy lewą stronę warunku łączności dla elementów $y_1, y_2, y_3$:
+\begin{align*}
+(y_1 \odot y_2) \odot y_3 &= \big(h(x_1) \odot h(x_2)\big) \odot h(x_3) \\
+                          &= h(x_1 * x_2) \odot h(x_3) && \text{(z definicji homomorfizmu)} \\
+                          &= h\big((x_1 * x_2) * x_3\big) && \text{(z definicji homomorfizmu)} \\
+                          &= h\big(x_1 * (x_2 * x_3)\big) && \text{(z łączności działania $*$ w $X$)} \\
+                          &= h(x_1) \odot h(x_2 * x_3) && \text{(z definicji homomorfizmu)} \\
+                          &= h(x_1) \odot \big(h(x_2) \odot h(x_3)\big) && \text{(z definicji homomorfizmu)} \\
+                          &= y_1 \odot (y_2 \odot y_3).
+\end{align*}
+Zatem działanie $\odot$ jest łączne w $h(X)$, co kończy dowód. \hfill $\blacksquare$
+
+\newpage
+
+% =========================================================================
+% ZADANIE 2
+% =========================================================================
+\begin{tresc}{Zadanie 2}
+Udowodnij, że homomorfizm struktur algebraicznych z dwoma określonymi działaniami zachowuje rozdzielność jednego działania względem drugiego, tj. jeśli w $(X, +, \cdot)$ zachodzi $a \cdot (b + c) = a \cdot b + a \cdot c \ \forall a, b, c \in X$, zaś $(Y, \oplus, \otimes) = h(X, +, \cdot)$, to $\tilde{a} \otimes (\tilde{b} \oplus \tilde{c}) = (\tilde{a} \otimes \tilde{b}) \oplus (\tilde{a} \otimes \tilde{c})$, gdzie $\tilde{a} = h(a)$, $\tilde{b} = h(b)$, $\tilde{c} = h(c)$.
+\end{tresc}
+
+\begin{teoria}
+Odwzorowanie $h: X \to Y$ jest \textbf{homomorfizmem struktur z dwoma działaniami} $(X, +, \cdot)$ oraz $(Y, \oplus, \otimes)$, jeśli zachowuje oba działania jednocześnie, tj. dla wszystkich $x, y \in X$:
+$$h(x + y) = h(x) \oplus h(y) \quad \text{oraz} \quad h(x \cdot y) = h(x) \otimes h(y).$$
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+
+\textbf{Krok 1: Ustalenie dowolnych elementów w strukturze docelowej.} \\
+Niech $\tilde{a}, \tilde{b}, \tilde{c} \in Y = h(X)$ będą dowolnymi elementami. Z założeń zadania istnieją takie elementy $a, b, c \in X$, że $\tilde{a} = h(a)$, $\tilde{b} = h(b)$ oraz $\tilde{c} = h(c)$.
+
+\textbf{Krok 2: Przekształcenie lewej strony tezy.} \\
+Wychodzimy od wyrażenia $\tilde{a} \otimes (\tilde{b} \oplus \tilde{c})$ i korzystamy z własności homomorfizmu oraz rozdzielności w $(X, +, \cdot)$:
+\begin{align*}
+\tilde{a} \otimes (\tilde{b} \oplus \tilde{c}) &= h(a) \otimes \big(h(b) \oplus h(c)\big) \\
+&= h(a) \otimes h(b + c) && \text{(homomorfizm względem dodawania)} \\
+&= h\big(a \cdot (b + c)\big) && \text{(homomorfizm względem mnożenia)} \\
+&= h\big((a \cdot b) + (a \cdot c)\big) && \text{(rozdzielność $\cdot$ względem $+$ w $X$)} \\
+&= h(a \cdot b) \oplus h(a \cdot c) && \text{(homomorfizm względem dodawania)} \\
+&= \big(h(a) \otimes h(b)\big) \oplus \big(h(a) \otimes h(c)\big) && \text{(homomorfizm względem mnożenia)} \\
+&= (\tilde{a} \otimes \tilde{b}) \oplus (\tilde{a} \otimes \tilde{c}).
+\end{align*}
+Analogicznie można wykazać rozdzielność prawostronną, jeżeli zachodzi ona w strukturze $(X, +, \cdot)$. \hfill $\blacksquare$
+
+\vspace{0.6cm}
+
+% =========================================================================
+% ZADANIE 3
+% =========================================================================
+\begin{tresc}{Zadanie 3}
+Udowodnij, że obrazem homomorficznym elementu neutralnego działania w zbiorze $X$ jest element neutralny działania w obrazie homomorficznym zbioru $Y = h(X)$, tj. $h(e) = E$, gdzie $e$ -- element neutralny w $X$, a $E$ -- element neutralny w $Y$.
+\end{tresc}
+
+\begin{teoria}
+Niech $(X, *)$ i $(Y, \odot)$ będą strukturami algebraicznymi, gdzie $Y = h(X)$.
+\begin{itemize}
+    \item Element $e \in X$ jest \textbf{elementem neutralnym} w $(X, *)$, jeśli dla każdego $x \in X$ zachodzi:
+    $$x * e = e * x = x.$$
+    \item Analogicznie, $E \in Y$ jest \textbf{elementem neutralnym} w $(Y, \odot)$, jeśli dla każdego $y \in Y$ zachodzi:
+    $$y \odot E = E \odot y = y.$$
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+
+\textbf{Krok 1: Wybór dowolnego elementu z obrazu homomorficznego.} \\
+Niech $y \in Y = h(X)$ będzie dowolnym elementem. Z definicji obrazu zbioru przez funkcję $h$ istnieje przynajmniej jeden element $x \in X$ taki, że $y = h(x)$.
+
+\textbf{Krok 2: Sprawdzenie warunku elementu neutralnego z prawej i z lewej strony.} \\
+Oznaczmy $E = h(e)$. Sprawdzamy działanie elementu $E$ z prawej strony na dowolny element $y \in Y$:
+\begin{align*}
+y \odot E &= h(x) \odot h(e) \\
+          &= h(x * e) && \text{(z definicji homomorfizmu)} \\
+          &= h(x) && \text{(ponieważ $e$ jest elementem neutralnym w $X$)} \\
+          &= y.
+\end{align*}
+Podobnie sprawdzamy działanie elementu $E$ z lewej strony na element $y \in Y$:
+\begin{align*}
+E \odot y &= h(e) \odot h(x) \\
+          &= h(e * x) && \text{(z definicji homomorfizmu)} \\
+          &= h(x) && \text{(ponieważ $e$ jest elementem neutralnym w $X$)} \\
+          &= y.
+\end{align*}
+
+\textbf{Krok 3: Wniosek.} \\
+Ponieważ równości $y \odot E = E \odot y = y$ zachodzą dla każdego $y \in Y$, element $E = h(e)$ jest elementem neutralnym działania $\odot$ w zbiorze $Y = h(X)$. \hfill $\blacksquare$
+
+\newpage
+
+% =========================================================================
+% ZADANIE 4
+% =========================================================================
+\begin{tresc}{Zadanie 4}
+Udowodnij, że obrazem homomorficznym elementu odwrotnego do danego względem działania jest odwrotność obrazu homomorficznego tego elementu, tj. $h(a^{-1}) = h^{-1}(a) \ \forall a \in X, \ h(a) \in Y$.
+\end{tresc}
+
+\begin{teoria}
+Niech $(X, *)$ oraz $(Y, \odot)$ będą strukturami łącznymi z elementami neutralnymi odpowiednio $e \in X$ oraz $E = h(e) \in h(X)$ (na mocy Zadania 3).
+\begin{itemize}
+    \item Element $a^{-1} \in X$ nazywamy \textbf{elementem odwrotnym} do $a \in X$, jeśli:
+    $$a * a^{-1} = a^{-1} * a = e.$$
+    \item Zapis $h^{-1}(a)$ w treści zadania oznacza element odwrotny do $h(a)$ w strukturze $Y$, czyli $(h(a))^{-1}$ (nie zaś przeciwobraz zbioru). W strukturze łącznej element odwrotny, o ile istnieje, jest wyznaczony jednoznacznie.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+
+\textbf{Krok 1: Zastosowanie homomorfizmu do definicji elementu odwrotnego w $X$.} \\
+Niech $a \in X$ będzie dowolnym elementem odwracalnym, a $a^{-1} \in X$ jego elementem odwrotnym. Wówczas $a * a^{-1} = e$ oraz $a^{-1} * a = e$. Działamy homomorfizmem $h$ na obie strony pierwszej równości:
+\begin{align*}
+h(a) \odot h(a^{-1}) &= h(a * a^{-1}) && \text{(z definicji homomorfizmu)} \\
+                     &= h(e) && \text{(z definicji elementu odwrotnego w $X$)} \\
+                     &= E. && \text{(na mocy tezy Zadania 3)}
+\end{align*}
+
+\textbf{Krok 2: Sprawdzenie symetrycznego warunku.} \\
+Analogicznie przekształcamy drugą równość $a^{-1} * a = e$:
+\begin{align*}
+h(a^{-1}) \odot h(a) &= h(a^{-1} * a) && \text{(z definicji homomorfizmu)} \\
+                     &= h(e) && \text{(z definicji elementu odwrotnego w $X$)} \\
+                     &= E. && \text{(na mocy tezy Zadania 3)}
+\end{align*}
+
+\textbf{Krok 3: Wniosek.} \\
+Z otrzymanych równości $h(a) \odot h(a^{-1}) = h(a^{-1}) \odot h(a) = E$ wynika, że element $h(a^{-1})$ spełnia definicję elementu odwrotnego do $h(a)$ względem działania $\odot$. Ze względu na jednoznaczność elementu odwrotnego zapisujemy:
+$$h(a^{-1}) = \big(h(a)\big)^{-1} \quad \big(\text{ozn. } h^{-1}(a)\big). \eqno \blacksquare$$
+
+\vspace{0.6cm}
+
+% =========================================================================
+% ZADANIE 5
+% =========================================================================
+\begin{tresc}{Zadanie 5}
+Wykaż, że grupa wszystkich liczb rzeczywistych dodatnich z mnożeniem $(\R_+, \cdot)$ i grupa wszystkich liczb rzeczywistych z dodawaniem $(\R, +)$ są izomorficzne. Znajdź jawną postać tego homomorfizmu.
+\end{tresc}
+
+\begin{teoria}
+\begin{itemize}
+    \item \textbf{Izomorfizm grup} $(G_1, *_1)$ i $(G_2, *_2)$ to odwzorowanie $h: G_1 \to G_2$, które jest jednocześnie \textbf{homomorfizmem} oraz \textbf{bijekcją} (funkcją różnowartościową i ,,na'').
+    \item Dwie grupy nazywamy \textbf{izomorficznymi}, jeśli istnieje między nimi przynajmniej jeden izomorfizm.
+    \item Podstawowa własność logarytmu: dla dowolnych $x, y \in \R_+$ oraz podstawy $a > 0, a \neq 1$ zachodzi $\log_a(x \cdot y) = \log_a(x) + \log_a(y)$.
+\end{itemize}
+\end{teoria}
+
+\textbf{Rozwiązanie:}
+
+\textbf{Krok 1: Wskazanie jawnej postaci kandydata na izomorfizm.} \\
+Rozważmy odwzorowanie $h: \R_+ \to \R$ dane wzorem przy użyciu logarytmu naturalnego:
+$$h(x) = \ln(x) \quad \text{dla } x \in \R_+.$$
+*(Uwaga: Zamiast $\ln(x)$ można równoważnie użyć $\log_a(x)$ o dowolnej ustalonej podstawie $a > 0, a \neq 1$).*
+
+\textbf{Krok 2: Sprawdzenie warunku homomorfizmu.} \\
+Niech $x, y \in \R_+$ będą dowolnymi liczbami rzeczywistymi dodatnimi. Z własności logarytmu iloczynu otrzymujemy:
+$$h(x \cdot y) = \ln(x \cdot y) = \ln(x) + \ln(y) = h(x) + h(y).$$
+Zatem odwzorowanie $h$ jest homomorfizmem grupy $(\R_+, \cdot)$ w grupę $(\R, +)$.
+
+\textbf{Krok 3: Wykazanie bijektywności odwzorowania $h$.} \\
+Aby dowieść, że $h: \R_+ \to \R$ jest bijekcją, wskażemy odwzorowanie odwrotne $g: \R \to \R_+$ dane wzorem $g(y) = e^y$. Dla każdego $x \in \R_+$ oraz każdego $y \in \R$ zachodzi:
+$$(g \circ h)(x) = g\big(h(x)\big) = e^{\ln(x)} = x,$$
+$$(h \circ g)(y) = h\big(g(y)\big) = \ln(e^y) = y.$$
+Ponieważ $h$ posiada obustronną funkcję odwrotną, jest odwzorowaniem wzajemnie jednoznacznym (bijekcją) -- czyli jednocześnie injekcją i surjekcją.
+
+\textbf{Krok 4: Konkluzja.} \\
+Odwzorowanie $h(x) = \ln(x)$ jest bijektywnym homomorfizmem, a więc izomorfizmem. Oznacza to, że grupy $(\R_+, \cdot)$ oraz $(\R, +)$ są izomorficzne. \hfill $\blacksquare$
+
+\end{document}
