@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/quiz/
+https://mochrist9.github.io/quiz/
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/quiz
+https://github.com/mochrist9/quiz
