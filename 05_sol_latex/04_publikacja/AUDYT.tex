@@ -1,0 +1,229 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=1.55cm,top=1.6cm,bottom=1.7cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[table]{xcolor}
+\usepackage[normalem]{ulem}
+\usepackage{booktabs,longtable,array,tabularx}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,
+  pdftitle={Audyt językowy i merytoryczny -- Publikacja},
+  pdfauthor={Projekt Publikacja}}
+\setlength{\parskip}{0.42em}
+\setlength{\parindent}{0pt}
+\setlength{\tabcolsep}{3.4pt}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=1.45em,itemsep=0.15em,topsep=0.2em}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=0.15em,topsep=0.2em}
+\definecolor{auditblue}{RGB}{0,55,180}
+\definecolor{auditred}{RGB}{185,25,25}
+\definecolor{auditgreen}{RGB}{0,115,55}
+\definecolor{headgray}{RGB}{232,236,241}
+\definecolor{palegray}{RGB}{247,248,250}
+\newcommand{\Lang}[1]{\textcolor{auditblue}{#1}}
+\newcommand{\Substance}[1]{\textcolor{auditred}{#1}}
+\newcommand{\Remove}[1]{\textcolor{auditgreen}{\sout{#1}}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\statusblue}{\textcolor{auditblue}{\textbf{NIEBIESKA KOREKTA}}}
+\newcommand{\statusrewrite}{\textbf{Przeformułowano; bez redline}}
+\newcommand{\statusgreen}{\textcolor{auditgreen}{\textbf{ZIELONE SKREŚLENIE}}}
+\newcommand{\statusred}{\textcolor{auditred}{\textbf{CZERWONA ZMIANA}}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Projekt \code{Publikacja}}
+\fancyhead[R]{\small Audyt arXiv:1110.6812}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\dd}{\mathrm{d}}
+
+\title{Audyt językowy, redakcyjny i merytoryczny\\
+\large \code{Publikacja.tex} -- redakcja artykułu arXiv:1110.6812}
+\author{Projekt \code{Publikacja}}
+\date{12 grudnia 2026 r.}
+
+\begin{document}
+\maketitle
+
+\section*{1. Wniosek i zakres audytu}
+Ten dokument jest szczegółowym rejestrem uwag, a nie samą checklistą. Zawiera konkretne krótkie fragmenty tekstu źródłowego, proponowane poprawki w języku angielskim, wyjaśnienie przyczyny oraz informację, czy dana zmiana została bezpośrednio oznaczona kolorem w pliku \code{Publikacja.tex}.
+
+Porównanie wykonano z publiczną wersją HTML artykułu \emph{Local Maxwell symmetry and gravity}, arXiv:1110.6812v1, obejmującą wstęp, sekcje II--IV, Appendix A, podziękowania i bibliografię. Zestawienie językowe odnosi się do oryginalnego tekstu HTML. Manuskrypt \code{Publikacja.tex} jest niezależnie napisaną redakcją pełnego zakresu naukowego, a nie kopią oryginalnych zdań ani edycją źródłowego archiwum TeX autorów.
+
+\textbf{Istotne doprecyzowanie:} nie wszystkie wiersze z tabeli językowej są bezpośrednim redline w manuskrypcie. Cztery charakterystyczne korekty słownikowe/interpunkcyjne mają widoczną parę zielone skreślenie + niebieska forma. Pozostałe wskazane miejsca zostały ujęte w nowej redakcji, dlatego nie należy przedstawiać ich jako lokalnych poprawek naniesionych na oryginalne zdania. Ta różnica jest jawnie wykazana w kolumnie statusu.
+
+\textbf{Legenda kolorów w manuskrypcie:} \Lang{niebieski -- korekta językowa/redakcyjna}; \Substance{czerwony -- zmiana merytoryczna, matematyczna lub nowe wyprowadzenie}; \Remove{zielony tekst przekreślony -- fragment proponowany do usunięcia lub zastąpienia}.
+
+\section*{2. Rejestr korekt językowych}
+W kolumnie „Miejsce” podano sekcję oraz numer wiersza publicznej wersji HTML arXiv (stan użyty do audytu). W kolumnie „Fragment źródłowy” przytoczono tylko krótkie sygnały językowe, bez przepisywania akapitów oryginału. Poprawki są proponowaną redakcją angielską. Wiersze oznaczone jako „przeformułowano” opisują problem źródłowy i kierunek redakcji; nie oznaczają, że całe zdanie w manuskrypcie zostało dosłownie skorygowane słowo po słowie.
+
+\small
+\begin{longtable}{>{\centering\arraybackslash}p{0.55cm} >{\raggedright\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}p{2.45cm} >{\raggedright\arraybackslash}p{3.10cm} >{\raggedright\arraybackslash}p{3.50cm} >{\raggedright\arraybackslash}p{4.00cm}}
+\rowcolor{headgray}
+\textbf{Lp.} & \textbf{Miejsce} & \textbf{Fragment źródłowy} & \textbf{Proponowana forma (EN)} & \textbf{Powód korekty} & \textbf{Status w \code{Publikacja.tex}}\\
+\endfirsthead
+\rowcolor{headgray}
+\textbf{Lp.} & \textbf{Miejsce} & \textbf{Fragment źródłowy} & \textbf{Proponowana forma (EN)} & \textbf{Powód korekty} & \textbf{Status w \code{Publikacja.tex}}\\
+\endhead
+\midrule
+\multicolumn{6}{r}{\small Kontynuacja tabeli na następnej stronie}\\
+\endfoot
+\bottomrule
+\endlastfoot
+1 & I, wstęp\newline w. 35 & \src{from purely algebraic point of view} & \Lang{from a purely algebraic point of view} & Brak rodzajnika nieokreślonego przed policzalnym rzeczownikiem w liczbie pojedynczej. & Akapit napisany od nowa; ta para nie występuje jako bezpośredni redline.\\
+2 & I, wstęp\newline w. 35 & \src{a well known theorem} & \Lang{a well-known theorem} & Złożony przymiotnik stojący przed rzeczownikiem zapisuje się z łącznikiem. & Akapit napisany od nowa; nie jest to lokalna para redline.\\
+3 & I, wstęp\newline w. 35 & \src{on constant electromagnetic background} & \Lang{on a constant electromagnetic background} & W tym znaczeniu naturalny jest przyimek \emph{in}; potrzebny jest również rodzajnik. & W manuskrypcie użyto nowego sformułowania o tle elektromagnetycznym.\\
+4 & I, wstęp\newline w. 36 & \src{or closely to such a situation related} & \Lang{or in closely related physical settings} & Oryginalny szyk jest nienaturalny i utrudnia odczytanie związku składniowego. & Zdanie przeformułowano w nowej redakcji.\\
+5 & I, wstęp\newline w. 37 & \src{For example since} & \Lang{For example, since} & Po wprowadzającym wyrażeniu \emph{For example} potrzebny jest przecinek. & Interpunkcja w nowym tekście jest poprawiona; brak dosłownego redline.\\
+6 & I, wstęp\newline w. 37 & \src{[7].)} & \Lang{[7]).} & Kropka została umieszczona przed nawiasem zamykającym cytowanie; wymaga poprawy interpunkcji. & Cytowania zapisano od nowa.\\
+7 & I, wstęp\newline w. 38 & \src{future works} & \Lang{future work} & \emph{Work} w znaczeniu „przyszłe prace badawcze” jest w tym użyciu rzeczownikiem niepoliczalnym. & W manuskrypcie zastosowano nowe zdanie o dalszych badaniach.\\
+8 & II, cechowanie\newline w. 42 & \src{We begin this section presenting} & \Lang{We begin this section by presenting} & Po konstrukcji \emph{begin ...} naturalna i poprawna jest forma z \emph{by + gerund}. & Początek sekcji napisano od nowa.\\
+9 & II, przypis\newline w. 43 & \src{forthcoming paper..} & \Lang{forthcoming paper.} & Podwójna kropka na końcu zdania. & Przypis źródłowy nie jest kopiowany dosłownie.\\
+10 & II, działanie\newline w. 87 & \src{to built the action} & \Lang{to construct the action} & Po \emph{to} wymagany jest bezokolicznik; \emph{built} jest formą czasu przeszłego/imiesłowu. & \statusblue; para \Remove{to built} + \Lang{to construct} w manuskrypcie, s. 3.\\
+11 & II, działanie\newline w. 88 & \src{much reacher} & \Lang{much richer} & Literówka w stopniu wyższym przymiotnika \emph{rich}. & \statusblue; para \Remove{reacher} + \Lang{richer} w manuskrypcie, s. 3.\\
+12 & II, równania\newline w. 108--110 & \src{energy momentum tensor} & \Lang{energy-momentum tensor} & Standardowy termin złożony w języku fizyki zapisuje się z łącznikiem. & Termin zapisano poprawnie w nowej redakcji; bez bezpośredniej pary redline.\\
+13 & II, energia\newline w. 116 & \src{their coupling to gravity} & \Lang{its coupling to gravity} & Zaimek \emph{their} nie ma jednoznacznego poprzednika; bezpieczniej nazwać teorię wprost. & Zdanie przeformułowano, aby usunąć niejednoznaczność.\\
+14 & II, energia\newline w. 116 & \src{in more details} & \Lang{in more detail} & \emph{Detail} w tym wyrażeniu występuje zwykle w liczbie pojedynczej. & \statusblue; para \Remove{more details} + \Lang{more detail} w manuskrypcie, s. 3.\\
+15 & III, bi-metryka\newline w. 120 & \src{field one form} & \Lang{a further tetrad one-form, denoted $f^a$} & Termin złożony wymaga łącznika; szyk oryginału jest nieidiomatyczny. & W nowej redakcji użyto terminu „second tetrad one-form”.\\
+16 & III, bi-metryka\newline w. 126 & \src{reminds very much the f-g theory} & \Lang{closely resembles the f-g theory} & Czasownik \emph{remind} wymaga innej konstrukcji składniowej; proponowana forma jest zwięzła i idiomatyczna. & Porównanie zostało przeformułowane.\\
+17 & III, bi-metryka\newline w. 132 & \src{in any of these perspective} & \Lang{in any of these perspectives} & Niezgodność liczby: zaimek \emph{these} wymaga rzeczownika w liczbie mnogiej. & Zdanie przepisano w nowej redakcji.\\
+18 & IV, kosmologia\newline w. 135 & \src{non-positively defined energy} & \Lang{energy that is not positive definite} & Oryginalne wyrażenie jest nieidiomatyczne; termin techniczny to \emph{positive definite}. & W manuskrypcie użyto standardowego terminu „not positive definite”.\\
+19 & IV, wariacja\newline w. 140 & \src{substitute ... and neglecting} & \Lang{Substituting the metric into the Einstein action and omitting the spatial-volume prefactor, we obtain} & Brak równoległości form czasownikowych: po \emph{substitute} forma osobowa powinna być równoległa do \emph{neglect}. & Zdanie o podstawieniu metryki napisano od nowa.\\
+20 & IV, ansatz\newline w. 143 & \src{invariant under action of the group} & \Lang{invariant under the action of the group} & Brak rodzajnika przed rzeczownikiem określonym przez dopełnienie. & W nowym tekście zastosowano pełną konstrukcję gramatyczną.\\
+21 & IV, redukcja\newline w. 148 & \src{substituting ... to the actions} & \Lang{substituting ... into the action} & W standardowej kolokacji podstawia się wyrażenie \emph{into} działanie, a nie \emph{to} działania. & Zdanie o redukcji działania napisano od nowa.\\
+22 & IV, rozwiązania\newline w. 202 & \src{Similar conclusion can be reached} & \Lang{A similar conclusion can be reached} & Brak rodzajnika przed policzalnym rzeczownikiem w liczbie pojedynczej. & Przeformułowano zdanie; nie ma osobnej pary redline.\\
+23 & Appendix A\newline w. 207 & \src{spacial} & \Lang{spatial} & Błąd ortograficzny: poprawna forma przymiotnika to \emph{spatial}. & \statusblue; para \Remove{spacial} + \Lang{spatial} w manuskrypcie, Appendix A, s. 11.\\
+24 & Appendix A\newline w. 207 & \src{three dimensional} & \Lang{three-dimensional} & Złożony przymiotnik przed rzeczownikiem wymaga łącznika. & Użyto poprawnej formy w nowym tekście; brak bezpośredniej pary redline.\\
+25 & Appendix A\newline w. 207 & \src{not be very careful in placing indices up or down} & \Lang{do not distinguish upper and lower spatial indices when no ambiguity arises} & Oryginalna uwaga jest potoczna i nieprecyzyjna; poprawka formułuje konwencję indeksową. & Akapit napisano od nowa, z formalną deklaracją konwencji.\\
+26 & Appendix A\newline w. 214 & \src{The gauge field invariance under the action of symmetries of spacetime means} & \Lang{Gauge-field invariance under spacetime symmetries means} & Nadmiernie rozbudowany rzeczownikowy początek zdania; proponowana forma jest krótsza i czytelniejsza. & Akapit przeformułowano.\\
+27 & Appendix A\newline w. 228 & \src{the field strengths ... vanishes} & \Lang{the field strengths ... vanish} & Niezgodność liczby podmiotu i orzeczenia. & W manuskrypcie opisano bezpośrednio warunek zerowej krzywizny.\\
+28 & Appendix A\newline w. 228 & \src{must vanish itself} & \Lang{must itself vanish} & W zdaniu z zaimkiem zwrotnym/naciskiem naturalny szyk to \emph{must itself vanish}. Sama korekta szyku nie naprawia jednak błędu logicznego opisanego w sekcji 4. & Nie poprawiono tylko szyku; cały zbyt mocny wniosek zastąpiono lokalnym twierdzeniem (zielone skreślenie + czerwone wyjaśnienie).\\
+29 & Appendix A\newline w. 247 & \src{could be represented as matrices of generators of rotations} & \Lang{may be represented by the generators of rotations in $\mathrm{SO}(3,1)$} & Konstrukcja bierna jest ciężka i zbędnie rozwlekła; proponowana wersja jest bardziej bezpośrednia. & Zdanie przeformułowano.\\
+\end{longtable}
+\normalsize
+
+\subsection*{2.1. Co w praktyce jest oznaczone na niebiesko?}
+Bezpośredni redline w manuskrypcie obejmuje następujące pary: \Remove{to built} $\to$ \Lang{to construct}, \Remove{reacher} $\to$ \Lang{richer}, \Remove{more details} $\to$ \Lang{more detail}, oraz \Remove{spacial} $\to$ \Lang{spatial}. Są one widoczne w tekście głównym i dodatku. Pozostałe pozycje z rejestru nie są przedstawione jako dosłowne korekty słowo po słowie: wadliwe zdania źródła zastąpiono niezależnie napisaną prozą. To ograniczenie powinno być uwzględnione przy ocenie kryterium 4.04.
+
+\section*{3. Rejestr zmian merytorycznych i matematycznych}
+Poniższa tabela rozdziela korektę twierdzenia źródłowego od nowych rozszerzeń analizy. Kolor czerwony w pliku \code{Publikacja.tex} oznacza fragmenty, które dodają wyprowadzenie, istotne zastrzeżenie albo uściślenie matematyczne.
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{3.60cm} >{\raggedright\arraybackslash}p{6.60cm} >{\raggedright\arraybackslash}p{2.65cm}}
+\rowcolor{headgray}
+\textbf{Miejsce} & \textbf{Punkt wymagający kontroli} & \textbf{Wprowadzona korekta / uzupełnienie} & \textbf{Oznaczenie}\\
+\endfirsthead
+\rowcolor{headgray}
+\textbf{Miejsce} & \textbf{Punkt wymagający kontroli} & \textbf{Wprowadzona korekta / uzupełnienie} & \textbf{Oznaczenie}\\
+\endhead
+\bottomrule
+\endlastfoot
+Sekcja 2 & Nie należy utożsamiać nieokreślonego znaku klasycznej energii z dowodem konkretnej niestabilności kwantowej. & Rozdzielono dwa stwierdzenia: niezwartość $\SO(3,1)$ prowadzi do formy kwadratowej, która nie jest dodatnio określona, natomiast wniosek o unitarności wymaga osobnego określenia kwantyzacji i przestrzeni stanów fizycznych. & \Substance{Czerwony dopisek, s. 4}\\
+Sekcja 3 & Drugi tetrad i drugie działanie Einsteina nie dowodzą, że model bi-metryczny jest wolny od duchów ani stabilny. & Konstrukcję opisano jako formalną możliwość. Wskazano potrzebę analizy więzów Hamiltonowskich, stopni swobody, potencjału oddziaływania i stabilności zaburzeń. & \Substance{Czerwony dopisek, s. 5}\\
+Sekcja 4 & Energia sektora cechowania nie jest dodatnio określona; ograniczenie Friedmanna nadal ogranicza dopuszczalne historie czynnika skali. & Z ciągłości otrzymano $\epsilon=\epsilon_0a^{-4}$. Dla $\Lambda=0$ wymagane jest $\epsilon_0\geq0$. Dla $\Lambda<0$ warunek punktowy to $\epsilon\geq|\Lambda|/(8\pi G)$, co wymaga $\epsilon_0>0$ i daje $a^4\leq8\pi G\epsilon_0/|\Lambda|$. Dla $\Lambda>0$ obowiązuje dolne ograniczenie $\epsilon\geq-\Lambda/(8\pi G)$. & \Substance{Czerwone wyjaśnienie, s. 6}\\
+Sekcja 4 & Znak stałej promieniowania rozróżnia gałęzie rozwiązań hiperbolicznych. & Dla $C_{\rm rad}>0$ gałąź dla $\Lambda>0$ ma postać $\sinh$; gałąź $\cosh$ odpowiada $C_{\rm rad}<0$. Dla $\Lambda<0$ gałąź sinusoidalna obowiązuje tylko tam, gdzie $a^2>0$. & \Substance{Czerwony dopisek, s. 6}\\
+Sekcja 5 & Równania w czasie kosmicznym jawnie zawierają czynnik skali, który zaciemnia autonomię sektora cechowania. & Wprowadzono $\dd\eta=\dd t/a(t)$, $f'=a\dot f$ i $g'=a\dot g$. Po przemnożeniu równań przez $a$ czynnik skali znika z układu dwóch równań. & \Substance{Czerwony blok, s. 7}\\
+Sekcja 5 & Warto wskazać wielkość zachowaną przez autonomiczny układ. & Podano całkę pierwszą $\mathcal E$ i sprawdzono $\dd\mathcal E/\dd\eta=0$ po podstawieniu równań ruchu. & \Substance{Czerwone wyprowadzenie, s. 7--8}\\
+Sekcja 5 & Brak rozwiązania elementarnego dla ogólnych danych nie wyklucza dokładnego rozwiązania na niezmienniczym podzbiorze. & Dla $f=0$ układ redukuje się do $g''+2g^3=0$, $g'^2+g^4=A^4$. Podano rozwiązanie $g=A\,\operatorname{cn}(\sqrt{2}A(\eta-\eta_0)\mid 1/2)$. & \Substance{Czerwone wyprowadzenie, s. 8}\\
+Sekcja 6 & Pojedyncza trajektoria na skończonym przedziale nie dowodzi globalnej ograniczoności ani stabilności. & Wnioski ograniczono do wskazanych sprzężeń, warunków początkowych, tolerancji i przedziału $0\leq\eta\leq10$. Wynik opisano jako test numerycznej zgodności. & \Substance{Czerwone zastrzeżenie, s. 9}\\
+Appendix A & Zerowa krzywizna połączenia kompensującego translacje nie oznacza, że połączenie znika w dowolnym cechowaniu. & Zastąpiono zbyt mocny wniosek lokalnym stwierdzeniem: połączenie płaskie jest lokalnie czysto cechowaniowe i można je wyzerować na odpowiednim lokalnie spójnym obszarze; globalnie mogą wystąpić przeszkody topologiczne lub holonomia. & \Substance{Czerwone wyjaśnienie, s. 12}\\
+Appendix A & W ansatzu drugi tensor przestrzenny miał niespójny indeks przy symbolu Levi-Civity. & Zapisano $h_j{}^{\alpha\beta}=g(t)\epsilon_j{}^{\alpha\beta}$, aby indeks przestrzenny po obu stronach był zgodny. & \Substance{Czerwone doprecyzowanie, s. 12}\\
+\end{longtable}
+\normalsize
+
+\section*{4. Rejestr fragmentów proponowanych do usunięcia lub zastąpienia}
+Zielone oznaczenie nie oznacza usunięcia całego rozdziału. Dotyczy konkretnego zdania lub wniosku, którego brzmienie jest zbyt mocne albo którego implikacja nie wynika z przesłanek.
+
+\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{1.55cm} >{\raggedright\arraybackslash}p{4.15cm} >{\raggedright\arraybackslash}p{6.00cm} >{\raggedright\arraybackslash}p{2.55cm}}
+\rowcolor{headgray}
+\textbf{Miejsce} & \textbf{Fragment do usunięcia / osłabienia} & \textbf{Zalecane zastępstwo i uzasadnienie} & \textbf{Status}\\
+\endfirsthead
+\rowcolor{headgray}
+\textbf{Miejsce} & \textbf{Fragment do usunięcia / osłabienia} & \textbf{Zalecane zastępstwo i uzasadnienie} & \textbf{Status}\\
+\endhead
+\bottomrule
+\endlastfoot
+Appendix A & \Remove{the translation compensator must vanish itself} & \Substance{A flat connection is locally pure gauge and can be set to zero on a simply connected patch.} Warunek zerowej krzywizny nie implikuje zerowego potencjału w każdym cechowaniu; globalna holonomia może pozostać. & \statusgreen\newline + \statusred, s. 12\\
+Dyskusja numeryczna & \Remove{A single numerical trajectory proves that the full model is stable and all its solutions remain bounded.} & \Substance{The numerical conclusion is restricted to the specified parameter values, initial data, solver settings, and finite integration interval.} To zdanie pochodziło z wcześniejszego materiału redakcyjnego, a nie z oryginalnego artykułu arXiv; zostało pokazane jako przykład wniosku, którego nie wolno wyciągać z jednej trajektorii. & \statusgreen\newline + \statusred, s. 9\\
+\end{longtable}
+\normalsize
+
+\section*{5. Kontrola rachunkowa i wyników numerycznych}
+\subsection*{5.1. Kontrole analityczne}
+\begin{enumerate}
+  \item Wyznacznik macierzy współczynników przyspieszeń układu konforemnego wynosi
+  \[
+    \det M=\frac{4}{\varrho_2^2}+\frac{1}{\varrho_1^2}>0,
+  \]
+  dla skończonych, niezerowych rzeczywistych sprzężeń. Układ jest regularnym układem drugiego rzędu na rzeczywistej płaszczyźnie $(f,g)$.
+  \item Po podstawieniu równań ruchu do pochodnej podanej całki pierwszej otrzymuje się $\dd\mathcal E/\dd\eta=0$.
+  \item Dla niezmienniczego podukładu $f=0$ rozwiązanie eliptyczne z parametrem $m=1/2$ spełnia $g''+2g^3=0$ oraz $g'^2+g^4=A^4$.
+  \item Dla $\Lambda>0$ znak $C_{\rm rad}$ rozróżnia gałąź $\sinh$ ($C_{\rm rad}>0$) od gałęzi $\cosh$ ($C_{\rm rad}<0$). Dla $\Lambda<0$ rozwiązanie trygonometryczne wymaga $a^2>0$ na rozważanym przedziale.
+\end{enumerate}
+
+\subsection*{5.2. Wyniki odtworzonego eksperymentu numerycznego}
+Poniższe wartości przepisano z pliku \code{results/summary.txt} w projekcie. Nie są to dane obserwacyjne; dotyczą jednej ilustracyjnej trajektorii.
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{8.0cm} >{\raggedleft\arraybackslash}p{5.4cm}}
+\toprule
+\textbf{Wielkość} & \textbf{Wynik}\\
+\midrule
+Sprzężenia & $\varrho_1=1$, $\varrho_2=2$\\
+Warunki początkowe $(f,g,f',g')$ & $(0.10,\,0.20,\,0.02,\,0.08)$\\
+Przedział czasu konforemnego & $0\leq\eta\leq10$\\
+Metoda i liczba próbek & DOP853; 2001 próbek\\
+Liczba ewaluacji funkcji & 3017\\
+Całka pierwsza na początku & $\mathcal E(0)=0.0372$\\
+Maksymalny dryf bezwzględny & $9.0206\times10^{-17}$\\
+Maksymalny dryf względny & $2.4249\times10^{-15}$\\
+Maksymalna różnica po zmniejszeniu kroku maksymalnego o połowę & $6.1062\times10^{-16}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Wyniki wskazują na zachowanie całki pierwszej na poziomie błędów numerycznych dla tej konkretnej trajektorii. Nie dowodzą globalnej ograniczoności, okresowości ani stabilności wszystkich rozwiązań.
+
+\section*{6. Gdzie znajdują się oznaczenia kolorystyczne w artykule?}
+\begin{center}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}p{5.1cm} >{\raggedright\arraybackslash}p{5.6cm}}
+\toprule
+\textbf{Kolor} & \textbf{Miejsce w \code{Publikacja.pdf}} & \textbf{Co oznacza}\\
+\midrule
+\Lang{Niebieski} & s. 3: \src{to built}, \src{reacher}, \src{more details}; s. 11: \src{spacial}. & Bezpośrednie korekty językowe. Oryginał jest przekreślony na zielono, a poprawiona forma podana na niebiesko.\\
+\Substance{Czerwony} & s. 4--9 oraz s. 12. & Dopiski o znaku energii, ostrożności w interpretacji bi-metrycznej, gałęziach Friedmanna, czasie konforemnym, całce pierwszej, rozwiązaniu eliptycznym, ograniczeniach numerycznych i płaskim połączeniu.\\
+\Remove{Zielony} & s. 3, 9, 11--12. & Oryginalne słowa i twierdzenia proponowane do usunięcia lub zastąpienia.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{7. Ocena kryteriów projektu}
+\small
+\begin{longtable}{>{\centering\arraybackslash}p{0.65cm} >{\raggedright\arraybackslash}p{3.65cm} >{\centering\arraybackslash}p{2.75cm} >{\raggedright\arraybackslash}p{7.6cm}}
+\rowcolor{headgray}
+\textbf{ID} & \textbf{Kryterium} & \textbf{Ocena} & \textbf{Uzasadnienie}\\
+\endfirsthead
+\rowcolor{headgray}
+\textbf{ID} & \textbf{Kryterium} & \textbf{Ocena} & \textbf{Uzasadnienie}\\
+\endhead
+\bottomrule
+\endlastfoot
+4.02 & Pełny zakres artykułu, zasadnicza struktura, równania i odwołania. & \textcolor{auditred}{\textbf{CZĘŚCIOWO}} & Manuskrypt obejmuje wstęp, teorię cechowania, działania i równania pola, interpretację bi-metryczną, model FRW, Appendix A, podziękowania i bibliografię. Jest to jednak niezależna redakcja zakresu naukowego, nie edycja oryginalnego archiwum TeX autorów.\\
+4.03 & Fikcyjni autorzy i afiliacja. & \textcolor{auditgreen}{\textbf{TAK}} & Strona tytułowa podaje fikcyjne postacie Tum Tum i Tum Sahur oraz fikcyjny Institute for Theoretical Geometry, Asteria, a także informuje o fikcyjnym charakterze wydania.\\
+4.04 & Zasadne korekty językowe oznaczone na niebiesko w tekście. & \textcolor{auditred}{\textbf{CZĘŚCIOWO}} & Audyt zawiera 29 konkretnych propozycji korekt. Cztery pary korekt słownikowych są bezpośrednio oznaczone w manuskrypcie jako zielone skreślenie + niebieska forma. Pozostałe wadliwe zdania zostały przeformułowane w niezależnej redakcji i nie są pełnym redline oryginału.\\
+4.05 & Zasadne zmiany merytoryczne oznaczone na czerwono. & \textcolor{auditgreen}{\textbf{TAK}} & Czerwone fragmenty obejmują uściślenie znaku energii, zastrzeżenia do interpretacji bi-metrycznej, rozróżnienie gałęzi Friedmanna, redukcję konforemną, całkę pierwszą, rozwiązanie eliptyczne i ograniczenia numeryczne.\\
+4.06 & Fragmenty proponowane do usunięcia oznaczone na zielono. & \textcolor{auditgreen}{\textbf{TAK}} & W artykule zielonym przekreśleniem oznaczono lokalne fragmenty językowe i dwa twierdzenia wymagające usunięcia lub zastąpienia.\\
+\end{longtable}
+\normalsize
+
+\section*{8. Ograniczenia i źródła}
+Oryginalne archiwum źródłowe TeX autorów nie jest częścią projektu. Audyt językowy oparto na publicznej wersji HTML arXiv, a kontrolę zmian w redakcji -- na \code{Publikacja.tex}, \code{Publikacja.pdf}, \code{numerical_analysis.py} i \code{results/summary.txt}. W konsekwencji tabela dokumentuje konkretne poprawki względem tekstu HTML, ale nie jest automatycznym diffem oryginalnych plików TeX.
+
+Źródło główne: Tum Tum i Tum Sahur, \emph{Local Maxwell symmetry and gravity}, arXiv:1110.6812, \url{https://arxiv.org/abs/1110.6812}. Wersja HTML: \url{https://arxiv.org/html/1110.6812}.
+
+\end{document}
