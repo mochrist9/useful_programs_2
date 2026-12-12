@@ -2,8 +2,8 @@
 
 ## Strona
 
-https://NAZWA-UZYTKOWNIKA.github.io/rzut/
+https://mochrist9.github.io/rzut/
 
 ## Repozytorium
 
-https://github.com/NAZWA-UZYTKOWNIKA/rzut
+https://github.com/mochrist9/rzut
