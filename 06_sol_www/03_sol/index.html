@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Symulacja rzutu ukośnego – kinematyka i wektory</title>
+    <style>
+        :root {
+            --bg-page: #f1f5f9;
+            --bg-card: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-color: #cbd5e1;
+            --primary: #1d4ed8;
+            --primary-hover: #1e40af;
+            --vel-color: #2563eb;
+            --acc-color: #dc2626;
+            --traj-color: #0f766e;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            color: #ffffff;
+            padding: 20px 26px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+        }
+
+        header h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.65rem;
+        }
+
+        header p {
+            margin: 0;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        @media (max-width: 880px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+        }
+
+        .card h2 {
+            margin: 0 0 14px 0;
+            font-size: 1.15rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+        }
+
+        .control-group {
+            margin-bottom: 16px;
+        }
+
+        .control-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 5px;
+            font-size: 0.92rem;
+            font-weight: 600;
+        }
+
+        .value-badge {
+            font-variant-numeric: tabular-nums;
+            background: #eff6ff;
+            color: #1e40af;
+            border: 1px solid #bfdbfe;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .range-bounds {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 14px 0 18px 0;
+            font-size: 0.9rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .checkbox-row input {
+            width: 16px;
+            height: 16px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        button {
+            padding: 10px 12px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: background-color 0.15s ease, transform 0.05s ease;
+        }
+
+        button:active {
+            transform: translateY(1px);
+        }
+
+        .btn-start {
+            background-color: #16a34a;
+            color: #ffffff;
+        }
+
+        .btn-start:hover {
+            background-color: #15803d;
+        }
+
+        .btn-pause {
+            background-color: #d97706;
+            color: #ffffff;
+        }
+
+        .btn-pause:hover {
+            background-color: #b45309;
+        }
+
+        .btn-reset {
+            background-color: #e2e8f0;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        .btn-reset:hover {
+            background-color: #cbd5e1;
+        }
+
+        .btn-step {
+            background-color: #eff6ff;
+            color: #1d4ed8;
+            border-color: #bfdbfe;
+        }
+
+        .btn-step:hover {
+            background-color: #dbeafe;
+        }
+
+        .canvas-wrapper {
+            position: relative;
+            width: 100%;
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 440px;
+        }
+
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 12px;
+            padding: 10px 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 0.88rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .swatch {
+            width: 22px;
+            height: 4px;
+            border-radius: 2px;
+            display: inline-block;
+        }
+
+        .swatch-dashed {
+            width: 22px;
+            height: 0;
+            border-top: 3px dashed var(--traj-color);
+            display: inline-block;
+        }
+
+        .telemetry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .metric {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .metric-label {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 2px;
+        }
+
+        .metric-val {
+            font-size: 1.02rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .assumptions {
+            margin-top: 16px;
+            padding: 12px 14px;
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 6px;
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .assumptions strong {
+            color: var(--text-main);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Interaktywna symulacja rzutu ukośnego</h1>
+            <p>Kinematyka ruchu w jednorodnym polu grawitacyjnym z wizualizacją wektorów prędkości i przyspieszenia</p>
+        </header>
+
+        <div class="layout">
+            <!-- Panel sterowania -->
+            <section class="card" aria-label="Parametry i sterowanie symulacją">
+                <h2>Parametry początkowe</h2>
+
+                <div class="control-group">
+                    <div class="control-header">
+                        <label for="slider-v0">Prędkość początkowa (v₀)</label>
+                        <span class="value-badge" id="val-v0">25,0 m/s</span>
+                    </div>
+                    <input type="range" id="slider-v0" min="5" max="50" step="0.5" value="25">
+                    <div class="range-bounds"><span>5 m/s</span><span>50 m/s</span></div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-header">
+                        <label for="slider-angle">Kąt wyrzutu (α)</label>
+                        <span class="value-badge" id="val-angle">45°</span>
+                    </div>
+                    <input type="range" id="slider-angle" min="0" max="85" step="1" value="45">
+                    <div class="range-bounds"><span>0° (poziomo)</span><span>85°</span></div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-header">
+                        <label for="slider-h0">Wysokość początkowa (h₀)</label>
+                        <span class="value-badge" id="val-h0">5,0 m</span>
+                    </div>
+                    <input type="range" id="slider-h0" min="0" max="40" step="0.5" value="5">
+                    <div class="range-bounds"><span>0 m</span><span>40 m</span></div>
+                </div>
+
+                <div class="control-group">
+                    <div class="control-header">
+                        <label for="slider-g">Przyspieszenie grawitacyjne (g)</label>
+                        <span class="value-badge" id="val-g">9,81 m/s²</span>
+                    </div>
+                    <input type="range" id="slider-g" min="1.6" max="25.0" step="0.01" value="9.81">
+                    <div class="range-bounds"><span>1,6 m/s² (Księżyc)</span><span>25 m/s²</span></div>
+                </div>
+
+                <label class="checkbox-row">
+                    <input type="checkbox" id="toggle-components" checked>
+                    <span>Pokaż składowe prędkości (vₓ, vᵧ)</span>
+                </label>
+
+                <h2>Sterowanie przebiegiem</h2>
+                <div class="buttons">
+                    <button type="button" class="btn-start" id="btn-start">Start / Wznów</button>
+                    <button type="button" class="btn-pause" id="btn-pause">Pauza</button>
+                    <button type="button" class="btn-reset" id="btn-reset">Reset (t = 0)</button>
+                    <button type="button" class="btn-step" id="btn-step">Krok (+0,05 s)</button>
+                </div>
+
+                <div class="assumptions">
+                    <strong>Założenia modelu:</strong> ruch odbywa się w płaszczyźnie (x, y) bez oporu powietrza, w stałym jednorodnym polu grawitacyjnym skierowanym pionowo w dół:
+                    <code>x(t) = v₀·cos(α)·t</code>,
+                    <code>y(t) = h₀ + v₀·sin(α)·t − ½·g·t²</code>,
+                    <code>a⃗ = [0, −g]</code>.
+                </div>
+            </section>
+
+            <!-- Wizualizacja i odczyty -->
+            <section class="card" aria-label="Wizualizacja toru ruchu i wektorów">
+                <h2>Wizualizacja ruchu i wektorów</h2>
+
+                <div class="canvas-wrapper">
+                    <canvas id="sim-canvas"></canvas>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item">
+                        <span class="swatch-dashed"></span>
+                        <span>Teoretyczny tor paraboliczny</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="swatch" style="background-color: #2563eb;"></span>
+                        <span>Wektor prędkości chwilowej <strong>v⃗</strong> (styczny do toru)</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="swatch" style="background-color: #dc2626;"></span>
+                        <span>Wektor przyspieszenia <strong>a⃗ = g⃗</strong> (skierowany w dół)</span>
+                    </div>
+                </div>
+
+                <div class="telemetry">
+                    <div class="metric">
+                        <div class="metric-label">Czas lotu t / t_całk</div>
+                        <div class="metric-val" id="out-time">0,00 / 3,87 s</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Położenie (x, y)</div>
+                        <div class="metric-val" id="out-pos">(0,0 ; 5,0) m</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Prędkość |v⃗| (vₓ, vᵧ)</div>
+                        <div class="metric-val" id="out-vel">25,0 (17,7 ; 17,7) m/s</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Przyspieszenie (aₓ, aᵧ)</div>
+                        <div class="metric-val" id="out-acc">(0,00 ; −9,81) m/s²</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Zasięg całkowity Z</div>
+                        <div class="metric-val" id="out-range">68,4 m</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-label">Wysokość maksymalna H_max</div>
+                        <div class="metric-val" id="out-hmax">20,9 m</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        (function () {
+            const canvas = document.getElementById("sim-canvas");
+            const ctx = canvas.getContext("2d");
+
+            // Elementy sterujące
+            const sliderV0 = document.getElementById("slider-v0");
+            const sliderAngle = document.getElementById("slider-angle");
+            const sliderH0 = document.getElementById("slider-h0");
+            const sliderG = document.getElementById("slider-g");
+            const toggleComponents = document.getElementById("toggle-components");
+
+            const valV0 = document.getElementById("val-v0");
+            const valAngle = document.getElementById("val-angle");
+            const valH0 = document.getElementById("val-h0");
+            const valG = document.getElementById("val-g");
+
+            const btnStart = document.getElementById("btn-start");
+            const btnPause = document.getElementById("btn-pause");
+            const btnReset = document.getElementById("btn-reset");
+            const btnStep = document.getElementById("btn-step");
+
+            // Telemetria
+            const outTime = document.getElementById("out-time");
+            const outPos = document.getElementById("out-pos");
+            const outVel = document.getElementById("out-vel");
+            const outAcc = document.getElementById("out-acc");
+            const outRange = document.getElementById("out-range");
+            const outHmax = document.getElementById("out-hmax");
+
+            // Stan symulacji
+            let state = {
+                v0: parseFloat(sliderV0.value),
+                angleDeg: parseFloat(sliderAngle.value),
+                h0: parseFloat(sliderH0.value),
+                g: parseFloat(sliderG.value),
+                t: 0,
+                running: false,
+                lastTimestamp: null
+            };
+
+            function formatPL(num, decimals = 1) {
+                return num.toFixed(decimals).replace(".", ",");
+            }
+
+            // Obliczenia analityczne rzutu ukośnego
+            function getPhysics() {
+                const rad = (state.angleDeg * Math.PI) / 180;
+                const v0x = state.v0 * Math.cos(rad);
+                const v0y = state.v0 * Math.sin(rad);
+
+                // Rozwiązanie równania: h0 + v0y*t - 0.5*g*t^2 = 0
+                const discriminant = v0y * v0y + 2 * state.g * state.h0;
+                const tTotal = (v0y + Math.sqrt(Math.max(0, discriminant))) / state.g;
+
+                const range = v0x * tTotal;
+                const hMax = v0y > 0 ? state.h0 + (v0y * v0y) / (2 * state.g) : state.h0;
+
+                const t = Math.min(state.t, tTotal);
+                const x = v0x * t;
+                const y = Math.max(0, state.h0 + v0y * t - 0.5 * state.g * t * t);
+
+                const vx = v0x;
+                const vy = v0y - state.g * t;
+                const speed = Math.hypot(vx, vy);
+
+                const ax = 0;
+                const ay = -state.g;
+
+                return {
+                    v0x, v0y, tTotal, range, hMax,
+                    t, x, y, vx, vy, speed, ax, ay
+                };
+            }
+
+            function niceStep(maxVal, targetTicks) {
+                const raw = maxVal / targetTicks;
+                const pow10 = Math.pow(10, Math.floor(Math.log10(raw)));
+                const norm = raw / pow10;
+                let nice;
+                if (norm <= 1) nice = 1;
+                else if (norm <= 2) nice = 2;
+                else if (norm <= 2.5) nice = 2.5;
+                else if (norm <= 5) nice = 5;
+                else nice = 10;
+                return nice * pow10;
+            }
+
+            // Rysowanie strzałki wektora
+            function drawArrow(x1, y1, x2, y2, color, lineWidth = 3, headLength = 11) {
+                const dx = x2 - x1;
+                const dy = y2 - y1;
+                const len = Math.hypot(dx, dy);
+                if (len < 2) return;
+
+                const angle = Math.atan2(dy, dx);
+
+                ctx.save();
+                ctx.strokeStyle = color;
+                ctx.fillStyle = color;
+                ctx.lineWidth = lineWidth;
+                ctx.lineCap = "round";
+
+                // Trzon strzałki (skrócony o grot)
+                const shaftEndX = x2 - (headLength - 2) * Math.cos(angle);
+                const shaftEndY = y2 - (headLength - 2) * Math.sin(angle);
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(shaftEndX, shaftEndY);
+                ctx.stroke();
+
+                // Grot strzałki
+                ctx.beginPath();
+                ctx.moveTo(x2, y2);
+                ctx.lineTo(
+                    x2 - headLength * Math.cos(angle - Math.PI / 6),
+                    y2 - headLength * Math.sin(angle - Math.PI / 6)
+                );
+                ctx.lineTo(
+                    x2 - headLength * Math.cos(angle + Math.PI / 6),
+                    y2 - headLength * Math.sin(angle + Math.PI / 6)
+                );
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function resizeCanvas() {
+                const dpr = window.devicePixelRatio || 1;
+                const rect = canvas.getBoundingClientRect();
+                canvas.width = Math.round(rect.width * dpr);
+                canvas.height = Math.round(rect.height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            function render() {
+                const rect = canvas.getBoundingClientRect();
+                const W = rect.width;
+                const H = rect.height;
+                if (W === 0 || H === 0) return;
+
+                const phys = getPhysics();
+
+                // Aktualizacja odczytów liczbowych
+                valV0.textContent = `${formatPL(state.v0, 1)} m/s`;
+                valAngle.textContent = `${state.angleDeg}°`;
+                valH0.textContent = `${formatPL(state.h0, 1)} m`;
+                valG.textContent = `${formatPL(state.g, 2)} m/s²`;
+
+                outTime.textContent = `${formatPL(phys.t, 2)} / ${formatPL(phys.tTotal, 2)} s`;
+                outPos.textContent = `(${formatPL(phys.x, 1)} ; ${formatPL(phys.y, 1)}) m`;
+                outVel.textContent = `${formatPL(phys.speed, 1)} (${formatPL(phys.vx, 1)} ; ${formatPL(phys.vy, 1)}) m/s`;
+                outAcc.textContent = `(0,00 ; −${formatPL(state.g, 2)}) m/s²`;
+                outRange.textContent = `${formatPL(phys.range, 1)} m`;
+                outHmax.textContent = `${formatPL(phys.hMax, 1)} m`;
+
+                // Czyszczenie tła
+                ctx.clearRect(0, 0, W, H);
+
+                // Marginesy układu współrzędnych
+                const padLeft = 56;
+                const padRight = 42;
+                const padTop = 38;
+                const padBottom = 46;
+
+                const plotW = W - padLeft - padRight;
+                const plotH = H - padTop - padBottom;
+
+                // Zachowanie identycznej skali na osi X i Y (wierne kąty wektorów)
+                const worldMaxX = Math.max(12, phys.range * 1.15);
+                const worldMaxY = Math.max(10, phys.hMax * 1.25);
+                const scale = Math.min(plotW / worldMaxX, plotH / worldMaxY);
+
+                const originX = padLeft;
+                const originY = H - padBottom;
+
+                const toX = (xm) => originX + xm * scale;
+                const toY = (ym) => originY - ym * scale;
+
+                // Siatka metryczna
+                const step = niceStep(Math.max(plotW / scale, plotH / scale), 8);
+                ctx.save();
+                ctx.strokeStyle = "#e2e8f0";
+                ctx.fillStyle = "#64748b";
+                ctx.lineWidth = 1;
+                ctx.font = "11px system-ui, sans-serif";
+
+                // Linie pionowe (oś X)
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+                for (let xm = 0; xm <= plotW / scale; xm += step) {
+                    const px = toX(xm);
+                    ctx.beginPath();
+                    ctx.moveTo(px, padTop);
+                    ctx.lineTo(px, originY);
+                    ctx.stroke();
+                    ctx.fillText(`${Math.round(xm * 10) / 10} m`, px, originY + 8);
+                }
+
+                // Linie poziome (oś Y)
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                for (let ym = 0; ym <= plotH / scale; ym += step) {
+                    const py = toY(ym);
+                    ctx.beginPath();
+                    ctx.moveTo(originX, py);
+                    ctx.lineTo(W - padRight, py);
+                    ctx.stroke();
+                    ctx.fillText(`${Math.round(ym * 10) / 10} m`, originX - 8, py);
+                }
+                ctx.restore();
+
+                // Podłoże (y = 0) i oś pionowa (x = 0)
+                ctx.save();
+                ctx.strokeStyle = "#334155";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(originX, padTop);
+                ctx.lineTo(originX, originY);
+                ctx.lineTo(W - padRight, originY);
+                ctx.stroke();
+
+                // Pasek gruntu poniżej y = 0
+                ctx.fillStyle = "#dcfce7";
+                ctx.fillRect(originX, originY + 1, plotW, 10);
+                ctx.restore();
+
+                // Podest startowy dla h0 > 0
+                if (state.h0 > 0) {
+                    const topY = toY(state.h0);
+                    ctx.save();
+                    ctx.fillStyle = "#cbd5e1";
+                    ctx.strokeStyle = "#64748b";
+                    ctx.lineWidth = 1.5;
+                    ctx.fillRect(originX - 14, topY, 14, originY - topY);
+                    ctx.strokeRect(originX - 14, topY, 14, originY - topY);
+                    ctx.restore();
+                }
+
+                // Pełny teoretyczny tor paraboliczny (linia przerywana)
+                if (phys.tTotal > 0) {
+                    ctx.save();
+                    ctx.strokeStyle = "#0f766e";
+                    ctx.lineWidth = 2;
+                    ctx.setLineDash([6, 5]);
+                    ctx.beginPath();
+                    const samples = 100;
+                    for (let i = 0; i <= samples; i++) {
+                        const ts = (phys.tTotal * i) / samples;
+                        const xs = phys.v0x * ts;
+                        const ys = Math.max(0, state.h0 + phys.v0y * ts - 0.5 * state.g * ts * ts);
+                        if (i === 0) ctx.moveTo(toX(xs), toY(ys));
+                        else ctx.lineTo(toX(xs), toY(ys));
+                    }
+                    ctx.stroke();
+                    ctx.restore();
+
+                    // Przebyta część toru (linia ciągła)
+                    if (phys.t > 0) {
+                        ctx.save();
+                        ctx.strokeStyle = "#0d9488";
+                        ctx.lineWidth = 3;
+                        ctx.beginPath();
+                        const passedSamples = Math.max(2, Math.round((phys.t / phys.tTotal) * 100));
+                        for (let i = 0; i <= passedSamples; i++) {
+                            const ts = (phys.t * i) / passedSamples;
+                            const xs = phys.v0x * ts;
+                            const ys = Math.max(0, state.h0 + phys.v0y * ts - 0.5 * state.g * ts * ts);
+                            if (i === 0) ctx.moveTo(toX(xs), toY(ys));
+                            else ctx.lineTo(toX(xs), toY(ys));
+                        }
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                }
+
+                // Aktualna pozycja ciała w pikselach
+                const ballX = toX(phys.x);
+                const ballY = toY(phys.y);
+
+                // Skalowanie długości wektorów dla czytelności wizualnej przy zachowaniu dokładnych kierunków
+                const velPxScale = 2.1;
+                const rawVelLen = phys.speed * velPxScale;
+                const velLen = phys.speed > 0.01 ? Math.min(110, Math.max(28, rawVelLen)) : 0;
+                const velFactor = phys.speed > 0.01 ? velLen / phys.speed : 0;
+
+                const vxEndX = ballX + phys.vx * velFactor;
+                const vyEndY = ballY - phys.vy * velFactor; // minus, bo oś Y na canvasie rośnie w dół
+
+                // Opcjonalne składowe vx i vy wektora prędkości
+                if (toggleComponents.checked && phys.speed > 0.01) {
+                    ctx.save();
+                    ctx.setLineDash([3, 3]);
+                    ctx.strokeStyle = "#93c5fd";
+                    ctx.lineWidth = 1.5;
+
+                    // Rzutowanie prostokątne
+                    ctx.beginPath();
+                    ctx.moveTo(vxEndX, ballY);
+                    ctx.lineTo(vxEndX, vyEndY);
+                    ctx.lineTo(ballX, vyEndY);
+                    ctx.stroke();
+                    ctx.restore();
+
+                    drawArrow(ballX, ballY, vxEndX, ballY, "#60a5fa", 2, 8);
+                    if (Math.abs(phys.vy) > 0.2) {
+                        drawArrow(ballX, ballY, ballX, vyEndY, "#60a5fa", 2, 8);
+                    }
+                }
+
+                // 1. Wektor przyspieszenia a = g (zawsze skierowany pionowo w dół!)
+                const accLen = Math.min(92, Math.max(34, 26 + state.g * 2.4));
+                const accEndX = ballX;
+                const accEndY = ballY + accLen; // plus, bo kierunek "w dół" na ekranie to +Y
+                drawArrow(ballX, ballY, accEndX, accEndY, "#dc2626", 3, 11);
+
+                // Etykieta wektora przyspieszenia
+                ctx.save();
+                ctx.fillStyle = "#dc2626";
+                ctx.font = "bold 13px system-ui, sans-serif";
+                ctx.textAlign = "right";
+                ctx.textBaseline = "middle";
+                ctx.fillText("a⃗ = g⃗", accEndX - 8, accEndY - 6);
+                ctx.restore();
+
+                // 2. Wektor prędkości chwilowej v (styczny do toru)
+                if (velLen > 0) {
+                    drawArrow(ballX, ballY, vxEndX, vyEndY, "#2563eb", 3.2, 11);
+
+                    ctx.save();
+                    ctx.fillStyle = "#1d4ed8";
+                    ctx.font = "bold 13px system-ui, sans-serif";
+                    ctx.textAlign = "left";
+                    ctx.textBaseline = "bottom";
+                    ctx.fillText("v⃗", vxEndX + 7, vyEndY - 4);
+                    ctx.restore();
+                }
+
+                // Ciało (kulka)
+                ctx.save();
+                ctx.fillStyle = "#0f172a";
+                ctx.strokeStyle = "#ffffff";
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(ballX, ballY, 6.5, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // Pętla animacji
+            function loop(timestamp) {
+                if (!state.running) return;
+
+                if (state.lastTimestamp !== null) {
+                    const dt = Math.min((timestamp - state.lastTimestamp) / 1000, 0.05);
+                    const phys = getPhysics();
+                    state.t += dt;
+
+                    if (state.t >= phys.tTotal) {
+                        state.t = phys.tTotal;
+                        state.running = false;
+                        state.lastTimestamp = null;
+                        render();
+                        return;
+                    }
+                }
+
+                state.lastTimestamp = timestamp;
+                render();
+                requestAnimationFrame(loop);
+            }
+
+            // Obsługa suwaków (natychmiastowa aktualizacja wykresu/toru i wektorów)
+            function onParamChange() {
+                state.v0 = parseFloat(sliderV0.value);
+                state.angleDeg = parseFloat(sliderAngle.value);
+                state.h0 = parseFloat(sliderH0.value);
+                state.g = parseFloat(sliderG.value);
+
+                const phys = getPhysics();
+                if (state.t > phys.tTotal) {
+                    state.t = phys.tTotal;
+                }
+                render();
+            }
+
+            sliderV0.addEventListener("input", onParamChange);
+            sliderAngle.addEventListener("input", onParamChange);
+            sliderH0.addEventListener("input", onParamChange);
+            sliderG.addEventListener("input", onParamChange);
+            toggleComponents.addEventListener("change", render);
+
+            // Obsługa przycisków sterujących
+            btnStart.addEventListener("click", () => {
+                const phys = getPhysics();
+                if (state.t >= phys.tTotal - 1e-6) {
+                    state.t = 0;
+                }
+                if (!state.running) {
+                    state.running = true;
+                    state.lastTimestamp = null;
+                    requestAnimationFrame(loop);
+                }
+            });
+
+            btnPause.addEventListener("click", () => {
+                state.running = false;
+                state.lastTimestamp = null;
+                render();
+            });
+
+            btnReset.addEventListener("click", () => {
+                state.running = false;
+                state.lastTimestamp = null;
+                state.t = 0;
+                render();
+            });
+
+            btnStep.addEventListener("click", () => {
+                state.running = false;
+                state.lastTimestamp = null;
+                const phys = getPhysics();
+                if (state.t >= phys.tTotal - 1e-6) {
+                    state.t = 0;
+                } else {
+                    state.t = Math.min(phys.tTotal, state.t + 0.05);
+                }
+                render();
+            });
+
+            window.addEventListener("resize", () => {
+                resizeCanvas();
+                render();
+            });
+
+            // Inicjalizacja widoku
+            resizeCanvas();
+            render();
+        })();
+    </script>
+</body>
+</html>
